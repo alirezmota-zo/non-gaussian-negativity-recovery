@@ -1,0 +1,739 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\usepackage{amsmath,amsthm,amssymb,hyperref,xcolor}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+pdftitle={Sharp moment thresholds and optical recovery of non-Gaussian logarithmic negativity},pdfauthor={Ali Reza Motavalli}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\EN}{\mathcal E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title{Sharp moment thresholds and optical recovery\\of non-Gaussian logarithmic negativity}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-4mm}
+\begin{abstract}
+For general bosonic states, even a finite mean photon number does not ensure that logarithmic negativity is finite or uniformly estimable. For a bipartition with $d$ modes on the smaller side, we prove that an occupation moment of order $s>d$ gives the optimal mixed-state trace-norm modulus $\delta^{1-d/s}$, with no logarithmic loss. At the critical order $d$, a logarithmic weight of power $\beta>1$ is necessary and sufficient and gives the optimal modulus $(\log(1/\delta))^{-(\beta-1)/2}$. We then establish matching minimax expected absolute error rates for ideal local photon counting with fixed, bounded controls: bounded displacements alone give $(\log N/\log\log N)^{-(s-d)/2}$, whereas any strictly positive bound on both squeezing and displacement gives $(\log N)^{-(s-d)/2}$. The lower bounds allow adaptive full photon-number readout; the upper bounds use only nonadaptive on/off detection in the ideal experiment. With full photon-number readout, the same rates persist under arbitrary fixed positive known post-control detector efficiencies and known independent Poisson dark counts. Both sharp rates also persist with noisy binary on/off readout, by covariance inversion for displacement and a noncharacteristic Gaussian-kernel analytic continuation for squeezing, with finite semidefinite source fits of polylogarithmic cutoff dimension. Without displacements, centered Gaussian counting cannot identify unrestricted non-Gaussian entanglement. We also establish the critical logarithmic minimax rate for general collective measurements, explain a statistical failure under one-sided moment control for mixed states, and derive a polynomially sharp collective rate for pure states up to logarithms using finite-dimensional spectral-estimation theorems. All statements distinguish arbitrary input states from Gaussian measurement controls.
+\end{abstract}
+
+\noindent\textbf{Keywords:} continuous-variable quantum information, logarithmic negativity, energy moments, photon counting, squeezed vacuum, minimax estimation.
+
+\section{Introduction and main results}
+
+A Gaussian state is specified by its first and second moments. This simplification does not apply to general states prepared in an optical apparatus: a small high-occupation coherent component can make a large contribution to the partial-transpose trace norm. Consequently, the ability to identify an entanglement functional is a joint property of the state class and the measurement controls.
+
+We consider unknown states without a Gaussian or rank restriction. Logarithmic negativity \cite{Vidal,Plenio} is defined by $\EN(\rho)=\log\norm{\rho^\Gamma}_1$ with natural logarithm and partial transpose in the Fock basis of the smaller subsystem. We use it as a measure of negative-partial-transpose entanglement, not as a complete separability test. Eisert, Simon and Plenio \cite{ESP} established the importance of energy constraints for entanglement entropy in infinite dimensions. Winter and Shirokov developed quantitative energy-constrained continuity bounds for quantum information quantities \cite{Winter,Shirokov}. Becker, Datta and Jabbour give related continuity bounds for infinite-dimensional R\'enyi entropies \cite{BDJ}, with corrected hypotheses in their erratum. On pure states logarithmic negativity equals the order-one-half R\'enyi entropy of a reduction; for mixed states it is a trace norm after partial transpose, not a spectral entropy of either reduced density. In discussions of Gaussian entanglement, mean-energy restrictions have also been invoked in connection with continuity of negativity \cite[Sec.~IV]{Adesso}. For arbitrary states, the distinction between these functionals is essential: even for one mode per party, a uniformly bounded mean occupation is insufficient for negativity. The threshold below makes that distinction exact; it does not alter the Gaussian-state formulas. General continuous-variable state tomography \cite{Mele} studies a different target from the partial-transpose norm. Xu \cite{Xu} studies the fidelity of a known single-mode superposition under dephasing and photon-counting resolution restrictions, using displacements with intensity of order the known occupation and limited count resolution. The count/parity sample powers in that work for a fixed-accuracy fidelity problem do not imply a uniform negativity estimator over energy-moment classes. Our setting instead imposes fixed control budgets and estimates logarithmic negativity over arbitrary bipartite moment classes; neither a bound on resolved counts nor a known two-dimensional input support is assumed.
+
+\subsection{State classes and experiments}
+
+Let $m_A,m_B\geq1$, $m=m_A+m_B$, and relabel the parties so that $d=m_A=\min(m_A,m_B)$. Write $H_A,H_B$ for total occupation in the respective Fock spaces. A total-moment class is
+\[
+ \mathcal C_f(M)=\{\rho\geq0:\Tr\rho=1,\ \Tr f(1+H_A+H_B)\rho\leq M\},\quad M>1.
+\]
+The two weights of interest are
+\[
+ f_s(x)=x^s,\quad s>0;\qquad f_{d,\beta}(x)=x^d\left(\frac{\log(1+x)}{\log2}\right)^\beta,\quad\beta>0.
+\]
+The corresponding one-sided classes have $f(1+H_A)$ in place of the total weight. Deterministic continuity will require only the one-sided bound. Statistical assertions use the total bound unless otherwise specified.
+
+In the counting experiments, each copy of $\rho$ is measured after local modewise controls. A full photon-number measurement (PNR) records all local counts without a fixed occupation ceiling. On/off detection records whether each count is zero. Controls may depend on previous copies' outcomes and an independent random seed. There is no within-copy feedforward or coupling between modes or copies. We first treat ideal detectors and then fixed calibrated post-control counting noise. We compare:
+\begin{itemize}
+\item centered local Gaussian unitaries (no displacements);
+\item displacement-only controls $D(\alpha_j)$ with $|\alpha_j|\leq R_D$, where $0<R_D<\infty$ is fixed;
+\item controls $D(\alpha_j)R(\theta_j)S(r_j)R(\phi_j)$ with arbitrary real rotation angles, acting rightmost first, $|\alpha_j|\leq R_D$ and $|r_j|\leq R_S$, where both bounds are strictly positive and finite, fixed independently of sample size.
+\end{itemize}
+Here $D,R,S$ are the usual displacement, phase rotation and squeeze unitaries. The final model includes displacement-only probes. In particular, bounded control does not mean restricting the input states to Gaussian states.
+
+For an experiment $\mathcal M$ define the minimax error
+\[
+ R_N(\mathcal M,\mathcal C)=\inf_{\mathcal A,\widehat E}\ \sup_{\rho\in\mathcal C}
+ \E^{\mathcal A}_\rho|\widehat E-\EN(\rho)|,
+\]
+where $\mathcal A$ ranges over admissible protocols with $N$ independent input copies. The general collective benchmark permits an arbitrary joint measurement on all those copies and both parties.
+
+\begin{theorem}[Main counting rates]\label{thm:rates}
+For $s>d$ and $\beta>1$, the minimax rates for the two bounded phase-sensitive counting experiments are
+\[
+\begin{array}{c|cc}
+\text{controls}&\mathcal C_{f_s}(M)&\mathcal C_{f_{d,\beta}}(M)\\ \hline
+\text{displacement only}&
+ (\log N/\log\log N)^{-(s-d)/2}&(\log\log N)^{-(\beta-1)/2}\\
+\text{squeezing and displacement}&
+ (\log N)^{-(s-d)/2}&(\log\log N)^{-(\beta-1)/2}.
+\end{array}
+\]
+Each entry denotes asymptotic order up to positive constants depending on the fixed parameters. Lower bounds hold with adaptive PNR; upper bounds hold with nonadaptive on/off detection. Centered counting has a fixed positive minimax error on both classes. For the polynomial class with $s\leq d$, or the critical logarithmic class with $0<\beta\leq1$, even general collective measurements have infinite worst-case absolute error on the finite-logarithmic-negativity part of the class, for every fixed $N$.
+\end{theorem}
+
+The mechanism behind the difference is explicit. Coherent-state vacuum probing extracts the occupation-$n$ coefficient with factorial amplification; squeezed-vacuum probing replaces this by a central-binomial coefficient, at most polynomially small. The analytic inverse therefore amplifies errors only exponentially in the cutoff. Conversely, a bounded displacement makes high-to-low photon-number overlap superexponentially small, while bounded squeezing allows exponential overlap. The same cutoff scales govern both lower and upper bounds: $L\asymp\log N/\log\log N$ and $L\asymp\log N$, respectively.
+
+Section~\ref{sec:moment} proves the deterministic continuity threshold, including sharpness. Sections~\ref{sec:lower} and \ref{sec:upper} develop the measurement-specific lower and upper estimates. Section~\ref{sec:collective} gives the critical collective rate and compares pure and mixed states. The final appendices give further bounds for collective and ideal optical models. Sections~\ref{sec:calibrated}--\ref{sec:binary-squeeze} treat fixed known post-control detector loss and independent Poisson dark counts, including sharp calibrated binary recovery for both control models. No universal efficiency guarantee for optical tomography is implied.
+
+\subsection{Rate summary and scope}
+Write $a=s-d>0$, $g=(\beta-1)/2>0$, and use the abbreviations
+\[
+ D_N=(\log N/\log\log N)^{-a/2},\quad S_N=(\log N)^{-a/2},
+ \quad C_N=(\log\log N)^{-g},\quad Q_N=(\log N)^{-g}.
+\]
+The table separates exact orders (the symbol $\asymp$ is uniform over the indicated state class for fixed parameters) from bounds. Ideal and calibrated optical rows concern general mixed input states with total moment control. The pure collective row concerns a restricted state class. Here $b=m-d$, $u=a/[2(s+2d)]$, $r=a/[2(s+d)]$, $h=a/[s+(b+d)/2]$, and $P_N=N^{-u}[\log(N+2)]^{-\min(4u,1)}$.
+\begin{center}
+\small
+\begin{tabular}{p{55mm}p{61mm}p{21mm}}
+\hline
+Measurement model & Polynomial moment & Critical weight\\ \hline
+Centered counting & $\asymp 1$ (nonidentifiable) & $\asymp 1$\\[1mm]
+Displacement (binary/PNR), ideal or calibrated & $\asymp D_N$ & $\asymp C_N$\\[1mm]
+Squeeze and displacement (binary/PNR), ideal or calibrated & $\asymp S_N$ & $\asymp C_N$\\[1mm]
+Collective, pure & $\Omega(P_N)$; $O(N^{-u})$\textsuperscript{*} & $\asymp Q_N$\\[1mm]
+Collective, general mixed & $\Omega(\max\{P_N,N^{-r},N^{-h}\})$; $O(N^{-a/(2s+3m)})$\textsuperscript{\dag} & $\asymp Q_N$\\[1mm]
+Ideal homodyne & $O(N^{-a/(2(a+10m/3))})$ & $\asymp Q_N$\\[1mm]
+Ideal unbounded parity & $O(N^{-a/(2(a+4m))})$ & $\asymp Q_N$\\ \hline
+\end{tabular}
+\end{center}
+\noindent\footnotesize\textsuperscript{*}Uses cited finite-dimensional fidelity-estimation preprints. \textsuperscript{\dag}The three lower terms include the pure, independent rank-pair and hidden-flag bounds; Appendix B compares them and gives further lower bounds.\normalsize
+
+\section{The energy-moment modulus}\label{sec:moment}
+
+\subsection{Trace-class partial transpose}
+
+Initially define $\Gamma$ by entrywise Fock-basis partial transposition as an isometry on Hilbert--Schmidt operators. Trace class need not be preserved. We justify trace-class existence on the moment classes in the theorem.
+
+\begin{theorem}[Sharp polynomial modulus]\label{thm:modulus}
+Suppose $s>d$. For normalized states $\rho,\sigma$ with $\Tr(1+H_A)^s\rho,\Tr(1+H_A)^s\sigma\leq M$, their partial transposes are trace class and, writing $\delta=\norm{\rho-\sigma}_1$,
+\[
+ \norm{\rho^\Gamma-\sigma^\Gamma}_1\leq C_{d,s}M^{d/s}\delta^{1-d/s}.\tag{1}\label{eq:modulus}
+\]
+The bound holds also for positive subnormalized states of trace at most one subject to the same moment cap. For normalized states it bounds the logarithmic-negativity difference. The exponent cannot be increased, even on pure states satisfying the total moment bound.
+\end{theorem}
+
+\begin{proof}
+Partition the occupation spectrum of $A$ into dyadic blocks $P_i$ with $2^i\leq1+H_A<2^{i+1}$, $i\geq0$. Their dimensions $r_i$ satisfy $r_i\leq C_d2^{di}$ by counting the Fock labels. Put $R_i=P_i\otimes I$. Work first on finite $A$ cutoffs; $B$ may remain infinite. For any bounded operator $V$ on that compressed space with $\norm{V}\leq1$, transposition swaps the finite $A$ matrix indices, each entry being a bounded operator on $B$. Thus
+\[
+ \norm{R_i V^\Gamma R_j}\leq\sqrt{r_i r_j}\leq C_d2^{d(i+j)/2}.
+\]
+Indeed the bilinear form of the block on two unit vectors is bounded by the product of their sums of coordinate norms, and Cauchy--Schwarz gives the factor $\sqrt{r_i r_j}$.
+
+Split $V^\Gamma=L_k+J_k$ according to $i+j\leq k$ and $i+j>k$, where $k\geq0$ is an integer. The scalar block majorant for $L_k$ has every row and column sum at most $C_d'2^{dk/2}$: for example sum the geometric progression in $j\leq k-i$. The block Schur test gives $\norm{L_k}\leq C_d'2^{dk/2}$. Put $W=(1+H_A)^s\otimes I$. After multiplying on both sides by $W^{-1/2}$ the high-block majorant is $C_d2^{-(s-d)(i+j)/2}\mathbf1_{i+j>k}$. Every row and column sum is at most $C_{d,s}'2^{-(s-d)k/2}$ (if $i>k$ the row begins at $j=0$ and is still bounded). Thus
+\[
+ \norm{W^{-1/2}J_kW^{-1/2}}\leq C_{d,s}'2^{-(s-d)k/2}.
+\]
+These finite Schur estimates follow by applying Cauchy--Schwarz first within a row and then summing columns.
+
+For $\Delta=\rho-\sigma$, trace duality on the finite $A$ cutoff gives $\Tr V\Delta^\Gamma=\Tr V^\Gamma\Delta$. The positive sandwiches of each state by $W^{1/2}$ have trace at most $M$. Consequently
+\[
+ |\Tr V\Delta^\Gamma|\leq C_d'\delta\,2^{dk/2}
+   +2C_{d,s}' M\,2^{-(s-d)k/2}.
+\]
+Choose $k$ so that $2^{sk/2}$ is within a fixed factor of $M/\delta$ when $0<\delta\leq M$, and $k=0$ otherwise (in the latter regime $\delta\leq2\leq2M$, so $\delta+M$ is bounded by a constant times $M^{d/s}\delta^{1-d/s}$). Taking the supremum over $V$ proves (\ref{eq:modulus}) uniformly over the finite compressions; $\delta=0$ is immediate. The proof applies to positive subnormalized states, and spectral compression cannot increase their moment. The two-index dyadic split, rather than one simultaneous occupation cutoff, is what avoids losing the power by applying a worst-case finite-dimensional PT amplification to a gentle-measurement error.
+
+For finite cutoffs $P^{(J)}=\sum_{i\leq J}R_i$, the compressed positive states converge in trace norm. The same estimate applied to differences of two compressions shows that their partial transposes are trace-norm Cauchy. The limit coincides with the Hilbert--Schmidt entrywise transpose, and has trace equal to the original trace by continuity. Passing to the limit proves (\ref{eq:modulus}). For normalized states the norms are at least one, and $\log$ is $1$-Lipschitz on $[1,\infty)$. Sharpness follows from the next construction.
+\end{proof}
+
+\subsection{A coherent shell construction}
+
+For integer $L\geq1$ choose $D=L^d$ matched local Fock labels, each of the first $d$ occupation coordinates in $\{L,\ldots,2L-1\}$ and any remaining modes in vacuum. Their total occupation in both parties is at most $4dL$. Let $\Phi_L=D^{-1/2}\sum_j|j,j\rangle$ and
+\[
+ \psi_L=\sqrt{1-t^2}|0,0\rangle+t\Phi_L,\qquad t=c L^{-s/2},
+\]
+where $0<c\leq1/4$ and $c^2(1+4d)^s\leq M-1$. Both the vacuum and $\psi_L$ satisfy the total moment cap. Their trace distance in the norm convention of (1) is $2t$. For a pure state with Schmidt coefficients $\lambda_j$ (amplitudes), the partial-transpose spectrum has diagonal values $\lambda_j^2$ and two-dimensional blocks with eigenvalues $\pm\lambda_i\lambda_j$; its trace norm is $(\sum_j\lambda_j)^2$. Hence
+\[
+ \EN(\psi_L)=2\log(\sqrt{1-t^2}+t\sqrt D)\asymp L^{-(s-d)/2}\quad(s>d).
+\]
+Taking $L$ of order $\delta^{-2/s}$ establishes the matching modulus. Even on $N$ copies, vacuum versus $\psi_L$ has measured total variation at most $\sqrt{1-(1-t^2)^N}\leq\sqrt N,t$. Choosing $L\asymp N^{1/s}$ with a sufficiently large constant gives the elementary collective lower $N^{-(s-d)/(2s)}$. The stronger spectral lower in Section~\ref{sec:collective} shows why this two-point implication is not generally the statistical optimum.
+
+The dependence on $M$ in the PT norm bound is also sharp for $M\geq2$ and sufficiently small $\delta$, with constants depending only on $s,d$. Indeed, with the same matched shell, let $\rho=(1-q)|0,0\rangle\langle0,0|+q|\Phi_L\rangle\langle\Phi_L|$ and $\sigma=(1-q)|0,0\rangle\langle0,0|+(q/D)\sum_{j\in\mathrm{shell}}|j,j\rangle\langle j,j|$. Both satisfy the moment cap for $q(1+4dL)^s\leq M-1$. Their trace-norm difference is $2q(1-1/D)$ and PT trace-norm difference is exactly $q(D-1)$ (the off-diagonal shell terms form disjoint $2\times2$ swaps, each of modulus $q/D$). Taking $L$ a fixed sufficiently small multiple of $((M-1)/q)^{1/s}$, rounded down, gives $D=L^d\geq2$ for small $q$. The PT norm gap has order $(M-1)^{d/s}q^{1-d/s}$. The EN gap is $\log(1+q(D-1))$, of the same order in the small-gap regime; uniform $M$-power growth is asserted for the PT norm, not for an arbitrarily large logarithmic gap.
+
+\subsection{The inverse-weight criterion and critical logarithms}
+
+\begin{theorem}[Inverse-weight threshold]\label{thm:weight}
+Let $W_A\geq I$ be a diagonal local weight, with vacuum weight one, finite-dimensional bounded spectral level sets, and $B$ infinite dimensional. The one-sided class $\Tr(W_A\otimes I)\rho\leq M$ has finite, uniformly bounded and uniformly trace-norm continuous logarithmic negativity if $\Tr W_A^{-1}<\infty$. If this inverse trace diverges, the minimax expected absolute error on its finite-rank, finite-negativity pure states is infinite for every finite $N$, even under arbitrary collective measurements. For increasing total weights $f$ with $f(1)=1$ and $f(2x)\leq C f(x)$, the same threshold and lower assertions hold for the total-moment class with $W_A=f(1+H_A)$.
+\end{theorem}
+
+\begin{proof}
+For a vector $\psi$, let $C_\psi$ be its coefficient operator from the conjugate space of $B$ to $A$. The nuclear norm is the sum of Schmidt amplitudes. For finite spectral projection $P$ of $W_A$, $Q=I-P$, weighted Hilbert--Schmidt Cauchy--Schwarz gives
+\[
+ \norm{C_\psi}_1\leq\sqrt{\Tr W_A^{-1}}\norm{W_A^{1/2}C_\psi}_2,
+ \qquad
+ \norm{QC_\psi}_1\leq\sqrt{\Tr Q W_A^{-1}}\norm{W_A^{1/2}C_\psi}_2.
+\]
+For cross rank-one operators, $\norm{(|u\rangle\langle v|)^\Gamma}_1=\norm{C_u}_1\norm{C_v}_1$: up to a flip and conjugation its matrix is a tensor product of the two coefficient operators, so its singular values are the pairwise products. Finite-rank approximation in their nuclear norms gives this identity also when those norms are finite. Expanding $\psi\psi^*-P\psi\psi^*P=(Q\psi)\psi^*+(P\psi)(Q\psi)^*$ and summing a spectral decomposition of a positive state yields
+\[
+ \norm{(\rho-P\rho P)^\Gamma}_1
+ \leq2M\sqrt{\Tr W_A^{-1}\cdot\Tr QW_A^{-1}}.
+\]
+Here $P$ is extended by identity on $B$ and Tonelli applies to the positive moment. This also proves trace-class existence by the finite-cutoff limit. On the finite compression the partial-transpose amplification is at most $\operatorname{rank}P$ by the block norm argument above. Thus
+\[
+ \norm{\rho^\Gamma-\sigma^\Gamma}_1\leq
+ (\operatorname{rank}P)\delta+4M\sqrt{\Tr W_A^{-1}\cdot\Tr QW_A^{-1}}.\tag{2}\label{eq:weighttail}
+\]
+Exhaustion by $P$ proves uniform continuity, and the same estimate with a vacuum comparison shows boundedness.
+
+Conversely, if the inverse weight trace diverges, take a finite high-weight subset $J$ disjoint from vacuum, with weights $w_j\geq K$ and inverse sum $S=\sum_{j\in J}w_j^{-1}$ arbitrarily large. Use paired local labels and amplitudes $a_j=c/(\sqrt{S}w_j)$ with $0<c^2\leq M-1$, small and fixed. The shell moment is $c^2$, the shell mass $q=\sum_j a_j^2\leq c^2/K$, and the shell amplitude sum $c\sqrt S$. Add ground amplitude $\sqrt{1-q}$. The pure state is within trace norm $2c/\sqrt K$ of vacuum but has log negativity at least $2\log(c\sqrt S)$. For fixed $N$ choose $K$ large so the product-state testing total variation is at most $1/2$, then take $S$ as large as desired. The testing lower bound for absolute error proves infinite risk on finite-rank pure states. Infinite negativity at finite moment is also possible: choose disjoint finite blocks with inverse sums $S_k\geq1$, scale their amplitudes by $c/(k\sqrt{S_k})$ before division by the weight, and add ground amplitude. The moments sum like $\sum k^{-2}$ while the amplitude sum diverges.
+
+For a total weight, pair $A$ Fock labels with matching occupations in the first $d$ modes of $B$. The total weight of such a pair differs by at most the doubling factor from its $A$ weight. Shrinking $c$ ensures the same total cap. Sufficiency follows from monotonicity of $f$.
+\end{proof}
+
+Occupation multiplicity at total number $n$ is $\binom{n+d-1}{d-1}\asymp n^{d-1}$. Thus for polynomial weight the threshold is exactly $s>d$; for $f_{d,\beta}$ it is $\beta>1$, with inverse-weight tail above $L$ of order $(\log L)^{1-\beta}$. In (\ref{eq:weighttail}) choose the occupation cutoff of order $\delta^{-1/(2d)}$; the first term is $O(\sqrt\delta)$. For the lower modulus choose labels of occupations at least $L\asymp\delta^{-2/d}$ with finite inverse sum at least half the full tail. The amplitudes in the proof yield mass at most $C L^{-d}$, amplitude sum comparable to $(\log L)^{-(\beta-1)/2}$, and trace distance at most $\delta$ after adjusting the constant. Ground normalization has negligible effect on the gap. This proves the optimal logarithmic modulus
+\[
+ \omega(\delta)\asymp (\log(1/\delta))^{-(\beta-1)/2},\qquad \beta>1.\tag{3}\label{eq:logmod}
+\]
+The lower holds under total moment. Taking $\delta$ of order $N^{-1/2}$ in the vacuum comparison also gives a collective lower of order $(\log N)^{-(\beta-1)/2}$.
+
+For later use take integer $L\geq2$ and let $P_L$ now denote the cutoff of every mode at occupation $L$. On the total class the discarded mass is at most $M/f(1+L)$; the gentle projection inequality gives $\norm{\rho-P_L\rho P_L}_1\leq2\sqrt{M/f(1+L)}$. Equations (\ref{eq:modulus}) and (\ref{eq:logmod}) give the PT truncation bias
+\[
+ \norm{\rho^\Gamma-(P_L\rho P_L)^\Gamma}_1\leq C
+ \begin{cases}
+ L^{-(s-d)/2},&f=f_s,\\
+ (\log L)^{-(\beta-1)/2},&f=f_{d,\beta}.
+ \end{cases}\tag{4}\label{eq:bias}
+\]
+These estimates hold for the subnormalized compression, by the proofs above.
+
+\section{Counting lower bounds}\label{sec:lower}
+
+\subsection{Centered probes do not identify the target}
+
+Centering leaves local parity intact: a quadratic unitary with no displacement commutes with parity, and number and on/off effects do so as well. This remains true for total party parity if centered multimode gates within a party are allowed. Consider $\sqrt{1-t^2}|0,0\rangle+t|1,1\rangle$ on one mode in each party (vacuum on other modes), and its incoherent diagonal mixture. Choose fixed $t>0$ sufficiently small to meet the total moment cap. Their log negativities are $\log(1+2t\sqrt{1-t^2})$ and zero, respectively. Their counting outcome laws coincide at every centered setting because the off-diagonal coherence joins opposite local parities. Conditioning on previous outcomes and seeds proves equality of adaptive transcript laws. The risk is at least half the fixed target gap for any $N$.
+
+\subsection{A common high--low interference bound}
+
+For a normalized tail vector $\Phi$ with support orthogonal to vacuum on each party, set
+\[
+ \psi=\sqrt{1-t^2}|0,0\rangle+t\Phi,\qquad
+ \sigma=(1-t^2)|0,0\rangle\langle0,0|+t^2|\Phi\rangle\langle\Phi|.
+\]
+For each outcome effect $F$, write $q_0=\langle0,0|F|0,0\rangle$, $q_1=\langle\Phi|F|\Phi\rangle$. If $p,q$ are outcome masses for $\psi,\sigma$, then positivity gives $|\langle0,0|F|\Phi\rangle|^2\leq q_0q_1$. Since $q=(1-t^2)q_0+t^2q_1$,
+\[
+ \frac{(p-q)^2}{q}\leq 4\min(q_0,t^2q_1),\tag{5}\label{eq:chimin}
+\]
+with zero interpreted at $q=0$. If the first mode of $A$ has occupation at least $L$ in the tail state, an output event $G$ that is rare under vacuum and whose complement is rare under the tail gives
+\[
+ \chi^2(p\Vert q)\leq4(q_0(G)+t^2 q_1(G^c)).\tag{6}\label{eq:split}
+\]
+We establish such events uniformly over allowed controls. The KL divergence is at most $\chi^2$ at each setting. The conditional KL chain rule bounds the full adaptive transcript KL by $N$ times the uniform one-copy bound, since independent seeds and selection rules have identical conditional laws. Consequently Pinsker's inequality bounds total variation, including on/off coarse graining. For any two target values of gap $g$, the midpoint test derived from an estimator implies average absolute risk at least $g(1-\TV)/4$. These inequalities do not require a positive lower floor for every count cell.
+
+\subsection{Bounded displacement: superexponential overlap}
+
+In the Bargmann--Fock representation with Gaussian measure $e^{-|z|^2}d^2z/\pi$ and monomial basis $z^n/\sqrt{n!}$, $H=z\partial_z$ and the displacement acts by
+\[
+ (D(\alpha)f)(z)=e^{-|\alpha|^2/2+\alpha z}f(z-\bar\alpha).
+\]
+Let $g>0$, $b>g$, and act first on polynomials with $T=e^{-bH}D(\alpha)e^{gH}$. This is the weighted composition with multiplier $e^{-|\alpha|^2/2+\alpha e^{-b}z}$ and argument $u z-v$, where $u=e^{g-b}$ and $v=e^g\bar\alpha$. Summation of squared norms on the monomial basis (Tonelli) and the elementary complex Gaussian integral give
+\[
+ \norm{T}_{\HS}^2=
+ \frac{1}{1-u^2}\exp\left(-|\alpha|^2+|v|^2+
+ \frac{|\alpha e^{-b}-u\bar v|^2}{1-u^2}\right).
+\]
+This provides a bounded extension without assuming a bounded unweighted exponential number operator. For $g=\tfrac14\log L$, $b=3g/2$, and $|\alpha|\leq R_D$, it implies $\norm{T}\leq\exp(C_{R_D}\sqrt L)$. Writing $D(\alpha)=e^{bH}T e^{-gH}$ on finite-support vectors and using bounded spectral factors on the indicated projections gives
+\[
+ \norm{P_{<L/2}D(\alpha)P_{\geq L}}
+ \leq \exp(-L\log L/16+C_{R_D}\sqrt L).
+\]
+The vacuum output is coherent with Poisson mean at most $R_D^2$; its count above $L/2$ has a Chernoff bound $C\exp(-cL\log L)$. The tail marginal on the first mode is supported at occupation $\geq L$, so its probability of an output count below $L/2$ is bounded by the squared operator norm just obtained, irrespective of the other modes. Use $G=\{n\geq L/2\}$ (integer rounding implicit) in (\ref{eq:split}). The one-copy $\chi^2$ is uniformly at most $C\exp(-cL\log L)$.
+
+\subsection{Bounded squeezing: exponential overlap}
+
+For the larger experiment, the Bargmann kernel of the centered squeeze and rotations has the form
+\[
+ K(z,\bar w)=c_0\exp(Az^2/2+Bz\bar w+C\bar w^2/2)
+\]
+with $|A|,|C|\leq a_*:=\tanh R_S<1$, $|B|\leq1$, $|c_0|\leq1$. This follows from the normal-ordered squeeze decomposition
+$\exp(\zeta(a_{\rm ann}^\dagger)^2/2)(\operatorname{sech} r)^{H+1/2}\exp(-\bar\zeta a_{\rm ann}^2/2)$, with $|\zeta|=\tanh|r|$ and $a_{\rm ann}$ the annihilation operator, applied to the coherent generating kernel. Equivalently it follows by solving the Gaussian kernel identity for the linear Bogoliubov transformation; rotations change only phases. Displacement adds bounded linear coefficients and a bounded scalar multiplier, leaving the quadratic coefficients unchanged.
+
+Choose fixed $g>0$ with $a_*e^{2g}<1$, then $b>g$ sufficiently large that $a_*e^{-2b}\leq1/2$ and
+$e^{g-b}\leq\min(1/4,(1-a_*e^{2g})/4)$. The weighted operator $T=e^{-bH}Ue^{gH}$ has kernel $K_U(e^{-b}z,e^g\bar w)$. Its squared modulus times the two Bargmann Gaussian measures is bounded by an exponential with exponent
+\[
+ -(1-a_*e^{-2b})|z|^2-(1-a_*e^{2g})|w|^2+
+ 2e^{g-b}|z||w|+C(|z|+|w|+1).
+\]
+By $2|z||w|\leq |z|^2+|w|^2$, the quadratic majorant is uniformly strictly negative definite. Kernel Parseval therefore gives $\norm T_{\HS}\leq C$ uniformly in the permitted actions. This argument concerns the weighted matrix entries on finite-support vectors, extended by the HS bound. With $\eta=g/(2b)$,
+\[
+ \norm{P_{<\eta L}UP_{\geq L}}\leq C e^{-gL/2}.
+\]
+The vacuum output is the single-variable kernel at $w=0$. Its $e^{gH}$-weighted norm is uniformly bounded by $a_*e^{2g}<1$, so the count tail above $\eta L$ is at most $C e^{-2g\eta L}$. The first-mode event $G=\{n\geq\eta L\}$ in (\ref{eq:split}) yields the uniform one-copy bound $C e^{-cL}$. No superexponential claim is made with a nonzero squeeze bound.
+
+\subsection{Conversion to the minimax rates}
+
+For the polynomial weight take the matched shell $\Phi_L$ of Section~\ref{sec:moment} and $t=c L^{-s/2}$. Write $A_L=t\sqrt D\asymp L^{-(s-d)/2}$. The PT trace norms of $\psi$ and $\sigma$ are exactly $(\sqrt{1-t^2}+A_L)^2$ and $1-t^2+A_L^2$: the vacuum and tail blocks of $\sigma$ remain orthogonal after PT. Their log gap is consequently
+\[
+ \log\left(1+\frac{2\sqrt{1-t^2}A_L}{1-t^2+A_L^2}\right)
+ \asymp L^{-(s-d)/2}.
+\]
+For the critical weight take tail amplitudes as in Theorem~\ref{thm:weight}, restricted to the union of matched dyadic cubes with each of the first $d$ occupation coordinates in $[2^k,2^{k+1})$, $k\geq\lceil\log_2 L\rceil$. The inverse-weight sum over these cubes is comparable to $\sum_{k\geq\log_2 L}k^{-\beta}\asymp(\log L)^{1-\beta}$. Choose a finite subset attaining half this sum. The tail norm tends to zero and its amplitude sum is of order $(\log L)^{-(\beta-1)/2}$; the displayed gap has the same order. Both states meet the total cap, including doubling constants, and the first $A$ mode has occupation at least $L$ throughout the tail. Thus the two likelihood estimates apply unchanged.
+
+With bounded displacement choose $L=\lceil C_0\log N/\log\log N\rceil$ for a large constant, and with bounded squeezing choose $L=\lceil C_0\log N\rceil$. In each case the transcript KL is bounded by a small constant, uniformly over adaptive protocols, so its TV is at most $1/2$. The two-point bound proves every lower entry in Theorem~\ref{thm:rates}.
+
+\section{Nonadaptive on/off upper bounds}\label{sec:upper}
+
+The estimator uses the joint event of no clicks on all modes, so it needs only binary detectors. The data are the probabilities of actual vacuum projections after the controls, not of fictitiously truncated states. This is important: small unmeasured high-occupation coefficients must not be discarded before analytic inversion.
+
+\subsection{An interpolation estimate}
+
+Let $F$ be analytic in $p$ complexified real coordinates on a polydisk of radius $U$, with supremum bound $M_U$. Retain degree at most $K$ in each variable, forming $T_K$. On the real cube $[-r,r]^p$ with $r<U$, Cauchy's estimate and the geometric tail give
+\[
+ \norm{F-T_K}_{\infty}\leq
+ p M_U(r/U)^{K+1}(1-r/U)^{-p}.\tag{7}\label{eq:taylor}
+\]
+At the $K+1$ equispaced univariate nodes $x_j=-r+2rj/K$, the Lagrange polynomial $\ell_j$ has coefficient $\ell^1$ norm bounded by
+\[
+ \norm{\ell_j}_{\rm coeff,1}\leq
+ \frac{(1+r)^K}{(2r/K)^Kj!(K-j)!}.
+\]
+This follows by the explicit product formula, coefficient-norm submultiplicativity, and the exact product of spacings. Summing over $j$ yields $\sum_j\norm{\ell_j}_{\rm coeff,1}\leq [e(1+r)/r]^K=:B_r^K$, using $K!\geq(K/e)^K$. Tensor interpolation on $J=(K+1)^p$ nodes therefore has coefficient amplification at most $B_r^{pK}$ for maximal nodal error. It reproduces $T_K$ exactly. If $\lfloor N/J\rfloor$ independent shots at each node give bounded-scaled Bernoulli means, the expected maximum nodal error is at most $C J/\sqrt N$ for $N\geq2J$, by the square root of the sum of variances. Thus the expected coefficient norm of the error of the interpolated $\widehat T$ relative to $T_K$ is bounded by
+\[
+ B_r^{pK}\left( C J/\sqrt N+\norm{F-T_K}_{\infty}\right).\tag{8}\label{eq:interpolation}
+\]
+
+\subsection{Displacement-only inversion}
+
+For a product coherent vector $|\alpha\rangle$, the joint vacuum event after displacement by $-\alpha$ has probability $q_\rho(\alpha)=\langle\alpha|\rho|\alpha\rangle$. Write $\alpha_j=x_j+iy_j$ and define
+\[
+ F_\rho(x,y)=e^{\sum_j(x_j^2+y_j^2)}q_\rho(x+iy)
+ =\sum_{n,k\in\N^m}\rho_{n,k}
+ \frac{(x-iy)^n(x+iy)^k}{\sqrt{n!k!}},
+\]
+where factorials and powers are multi-index products. Complexify all $2m$ real coordinates independently. By Cauchy--Schwarz and $\norm\rho_{\HS}\leq1$, this is an entire series, locally uniformly absolutely convergent, with $|F_\rho(x,y)|\leq\exp(\sum_j|x_j|^2+|y_j|^2)$. Fix $r>0$ with $\sqrt2r\leq R_D$. On a complex polydisk of radius $U=\sqrt K$, $M_U=e^{2mK}$, and (\ref{eq:taylor}) is $\exp(-\tfrac12K\log K+O_{m,r}(K))$. The normalization multiplier at real nodes is uniformly bounded.
+
+Convert the estimated Taylor coefficients back via $x=(\alpha+\gamma)/2$, $y=(\alpha-\gamma)/(2i)$ with $\gamma$ independently complex, equal to $\bar\alpha$ on physical data. Each substitution has unit coefficient $\ell^1$ norm. A target monomial $\gamma^n\alpha^k$ with $n_j,k_j\leq L$ cannot receive a term omitted at rectangular degree cutoff $K\geq2L$, since the substitution preserves total degree in each mode. Its coefficient in $F$ is $\rho_{n,k}/\sqrt{n!k!}$. Multiply by the factorial factor to get finite matrix estimate $\widehat Z$ for $Z=P_L\rho P_L$, symmetrizing if needed. All such factors are at most $L^{mL}$ for $L\geq1$. With $D=(L+1)^m$, PT preserves HS norm and $\norm{X}_1\leq\sqrt D\norm X_{\HS}$, so (\ref{eq:interpolation}) implies
+\[
+ \E\norm{\widehat Z^\Gamma-Z^\Gamma}_1\leq
+ C D^{3/2} L^{mL} B_r^{2mK}
+ \left[J/\sqrt N+\exp(-\tfrac12K\log K+O(K))\right].\tag{9}
+\]
+Choose $K=\lceil(2m+4)L\rceil$. The deterministic tail term then has log at most $-2L\log L+O(L)$ including amplification. Choose $L=\lfloor c_0\log N/\log\log N\rfloor$ for sufficiently small fixed $c_0>0$. The noise term is $O(N^{-1/4})$, since all factors other than $L^{mL}$ grow only exponentially or polynomially in $L$. The tail is polynomially small as well. With the estimator $\log\max(1,\norm{\widehat Z^\Gamma}_1)$, expected target error is bounded by (9) plus (\ref{eq:bias}), by the $1$-Lipschitz property of $x\mapsto\log\max(1,x)$ on $[0,\infty)$. This matches the displacement lower bound.
+
+\subsection{Squeezed-vacuum inversion}
+
+The key is access to the quadratic analytic coefficient. Use an unnormalized Gaussian ket with Bargmann function
+\[
+ g_{a,b}(z)=\exp(az^2/2+bz),\qquad |a|<1,\qquad
+ (g_{a,b})_n=\sqrt{n!}\sum_{2j+l=n}\frac{a^j b^l}{2^j j!l!}.
+\]
+The normalized projector is physically a displaced squeezed-vacuum projection. In fact a normalized squeezed vacuum has $|a|=\tanh r$; displacement $\delta$ gives linear coefficient $b=\delta-a\bar\delta$. Solving yields $\delta=(b+a\bar b)/(1-|a|^2)$ and $|\delta|\leq|b|/(1-|a|)$. The inverse premeasurement action for this normalized vector requires a squeeze of the same magnitude and a displacement of magnitude at most $e^{|r|}|\delta|$ by the Bogoliubov transformation. Thus sufficiently small fixed disks for both $a$ and $b$ are attainable under any strictly positive control bounds. Multiplicative normalization is known from these settings.
+
+For product kets multiply the joint on/off vacuum probability by the known squared norms to obtain an analytic function $F_\rho$ of $4m$ complexified real coordinates. Explicitly,
+\[
+ F_\rho=\sum_{n,k}\rho_{n,k}
+ \prod_j(g_{\widetilde a_j,\widetilde b_j})_{n_j}
+          (g_{a_j,b_j})_{k_j},
+\]
+where $a_j=x_j+iy_j$, $\widetilde a_j=x_j-iy_j$ and similarly $b_j,\widetilde b_j$. On a fixed sufficiently small polydisk of radius $U_0$ in the complexified real variables, both $a=x+iy$ and $\tilde a=x-iy$ (and analogously the linear parameters) have modulus at most $2U_0$; the Gaussian norm integral
+\[
+ \int_{\C}\exp(-|z|^2+\operatorname{Re}(az^2)+2\operatorname{Re}(bz))\,\frac{d^2z}{\pi}
+\]
+is uniformly bounded, since $|a|<1$ uniformly. The coefficient series is absolutely locally uniformly convergent by majorization with positive coefficient magnitudes and Cauchy--Schwarz. Thus $F_\rho$ has a state-independent bound on this polydisk; normalization multipliers on physical nodes are also bounded.
+
+For each index $n$ select precisely the monomial $a^j b^l$ with $j=\lfloor n/2\rfloor$, $l=n\bmod2\in\{0,1\}$. It occurs only in that Fock coefficient, with multiplier $h_n=\sqrt{n!}/(2^j j!)$. Its reciprocal is not factorially large:
+\[
+ h_{2j}^2=\binom{2j}{j}/4^j\geq(2j+1)^{-1},\qquad
+ h_{2j+1}^2=(2j+1)h_{2j}^2\geq1.\tag{10}\label{eq:binom}
+\]
+The first inequality uses that the central coefficient is at least the average of the $2j+1$ binomial coefficients. Accordingly the desired product monomial in the analytic function has coefficient exactly $\rho_{n,k}\prod_j h_{n_j}h_{k_j}$, and its reciprocal multiplier is at most $(L+1)^m$ when all occupations are $\leq L$. Its total polynomial degree is at most $m(L+1)$.
+
+Use a sufficiently small fixed physical real cube $[-r_0,r_0]^{4m}$ inside the attainable control disks, with $r_0\leq1$ and $(2e)^{4m}r_0/U_0\leq1/2$. Interpolate in scaled real coordinates $t=x/r_0$ (and analogues), so the grid is $[-1,1]^{4m}$. Equations (\ref{eq:taylor})--(\ref{eq:interpolation}) now give coefficient error bounded in expectation by
+\[
+ C\left[2^{-K}+(2e)^{4mK}(K+1)^{4m}/\sqrt N\right].
+\]
+In back-substituting $t_x=(a+\widetilde a)/(2r_0)$, $t_y=(a-\widetilde a)/(2i r_0)$ and the analogous $b$ forms, each linear form has coefficient norm $1/r_0$. For a target monomial of total degree $Q\leq m(L+1)$ only the homogeneous degree-$Q$ piece contributes; amplification is at most $r_0^{-Q}$, not $r_0^{-4mK}$. If $K\geq m(L+1)$ no omitted Taylor term contributes. Divide the selected coefficient by the product of $h$'s and form $\widehat Z$ as before. Its PT trace-norm error is bounded by
+\[
+ C (L+1)^{5m/2} r_0^{-m(L+1)}
+ \left[2^{-K}+(2e)^{4mK}(K+1)^{4m}/\sqrt N\right].
+\]
+Choose $K=\lceil C_0(L+1)\rceil$ with $C_0$ sufficiently large that $C_0\log2>2m\log(1/r_0)+1$ and $C_0\geq m$. The tail term decays exponentially in $L$. Take $L=\lfloor c_0\log N\rfloor$ with $c_0$ small enough to make the noise term polynomially small in $N$. Equation (\ref{eq:bias}) and the same clipped logarithm estimator prove the remaining upper entries of Theorem~\ref{thm:rates}.
+
+\subsection{Implementation and interpretation}
+
+Both protocols consist of a Cartesian grid of known complex probe parameters, equal repeats per node, a classical coefficient inversion, and the finite partial-transpose nuclear norm. For displacement alone there are $(K+1)^{2m}$ settings; with squeeze and displacement $(K+1)^{4m}$ settings. Their cutoffs increase with $N$ as specified above. All grid locations are selected before any measurement; actual data at each setting are only repeated joint vacuum indicators. In particular the extra advantage of PNR and across-copy adaptation is absent at the level of the minimax rate within these fixed control budgets. Constants depend on the control bounds and can be large. Exponent-level statements do not imply that the asymptotic regime is already accessible with small sample sizes. Phase calibration and ideal detector action are assumed in these on/off estimators.
+
+\subsection{Calibrated collection efficiency and dark counts}\label{sec:calibrated}
+
+\begin{theorem}[Rate preservation for calibrated full counting]\label{thm:calibrated}
+After each controlled local unitary, let an ideal count $n_j$ be converted to $Y_j\sim\operatorname{Bin}(n_j,\eta_j)+\operatorname{Pois}(\lambda_j)$, with fixed known $0<\eta_j\leq1$, $0\leq\lambda_j<\infty$, all noises independent conditional on the ideal counts. With full observed PNR the minimax orders in Theorem~\ref{thm:rates} are unchanged. The upper uses the same nonadaptive optical settings; the lower allows across-copy adaptation. This is a post-control detector model, not source attenuation before the controls. Sections~\ref{sec:binary-calibrated}--\ref{sec:binary-squeeze} prove the corresponding calibrated on/off upper bounds.
+\end{theorem}
+
+Inverse Bernoulli reconstruction of photon statistics and compensation for dark counts are established problems \cite{Zambra,Starkov}. We need only a uniformly accurate estimate of the ideal joint-vacuum probability at each control setting, without recovering the full count distribution accurately. A useful analytic comparison is population recovery \cite{PSW}, although its erasure experiment supplies different data. The following proof uses the actual noisy counts.
+
+\begin{proof}
+Further thin the observed counts at each site by independent retention probability $\eta/\eta_j$, where $\eta=\min_j\eta_j$, and add the retained counts to give $K$. Binomial composition and Poisson thinning give $K\mid n\sim\operatorname{Bin}(n,\eta)+\operatorname{Pois}(\Lambda)$, where $n=\sum_jn_j$ and $\Lambda=\sum_j(\eta/\eta_j)\lambda_j$. For each fixed setting let $f(z)=\sum_n p_nz^n$ be the ideal total-count generating function and $q$ the observed law. Their generating functions obey
+\[
+ q(u)=e^{\Lambda(u-1)}f(1-\eta+\eta u),\qquad |u|\leq1.
+\]
+The notation $u^0=1$ includes $u=0$. When $\eta\geq1/2$, substitute $u=-(1-\eta)/\eta$; the sample mean of $e^{\Lambda(1-u)}u^K$ is unbiased for $f(0)$ with expected error at most $e^{2\Lambda}/\sqrt{n_0}$ using $n_0$ copies. At $\eta=1/2$ this statistic is scaled measured parity.
+
+When $\eta<1/2$, let $t=(1-\eta)/\eta>1$. We use a finite quadratic program. The moment assumptions imply a known bound on the mean occupation. At each fixed controlled unitary the transformed annihilation operator is a linear combination $u_1a_{\rm ann}+v_1a_{\rm ann}^*+\alpha_1$, with $|u_1|\leq\cosh R_S$, $|v_1|\leq\sinh R_S$, $|\alpha_1|\leq R_D$. The squared norm of this sum on the number-form domain is at most three times the sum of the squared norms; summing over modes and extending by spectral decomposition gives a known uniform mean total occupation $C_1$ after the controls. Set $R=Q=\lceil\sqrt{n_0}\rceil$. Moving the ideal count tail above $R$ to zero changes its law in $\ell^1$ by at most $2C_1/R$ and preserves the mean bound. Let $T_{kj}$ be the known binomial--Poisson probabilities for $0\leq j\leq R$, $0\leq k\leq Q$. Fit the empirical observed subvector $\widehat q_{0:Q}$ by minimizing
+\[
+ \norm{Tp'-\widehat q_{0:Q}}_{\ell^2}^2+n_0^{-1}\norm{p'}_{\ell^2}^2
+\]
+over the finite simplex $p'_j\geq0$, $\sum p'_j=1$, $\sum jp'_j\leq C_1$. The minimizer is unique, with measurable dependence on the data, and the added objective is at most $n_0^{-1}$. The truncated ideal law is feasible; contraction of the count channel and expected empirical subvector error at most $n_0^{-1/2}$ give predicted noisy-law discrepancy on $0,\ldots,Q$ at most $O(n_0^{-1/2})+2C_1/R$ in expectation. The full predicted law $q'$ and true $q$ have tail masses beyond $Q$ at most $(\eta C_1+\Lambda)/Q$, so
+\[
+ \E\norm{q-q'}_{\ell^2}\leq O(n_0^{-1/2})+2C_1/R+2(\eta C_1+\Lambda)/Q=O(n_0^{-1/2}).
+\]
+Let $f'$ be the fitted ideal generating function. It represents a probability law; the analytic argument does not require that this fitted law come from an optical density.
+
+Put $z=(w-1)/(w+1)$ for $\operatorname{Re}w\geq0$ and $F(w)=(f(z)-f'(z))/(w+1)$. Absolute summability ensures continuity on finite boundary points, holomorphy inside the half-plane and boundedness; in particular $|F|\leq2$ on the imaginary axis. For $\operatorname{Re}w=t+c$, $c>0$, the corresponding observed argument is
+\[
+ u=\frac{w-(2t+1)}{w+1},\qquad
+ 1-|u|^2=\frac{4(t+1)c}{|w+1|^2}>0.
+\]
+Cauchy--Schwarz on the coefficient sequences gives $|q(u)-q'(u)|\leq\norm{q-q'}_{\ell^2}/\sqrt{1-|u|^2}$. Removing the known Poisson multiplier costs at most $e^{2\Lambda}$ in absolute value. On this entire vertical line, therefore,
+\[
+ |F(w)|\leq \frac{e^{2\Lambda}\norm{q-q'}_{\ell^2}}{2\sqrt{(t+1)c}}.
+\]
+Hadamard's three-lines theorem at $w=1$, followed by Jensen's inequality with exponent $1/(t+c)$, gives
+\[
+ \E|f(0)-f'(0)|\leq C_{\eta,\Lambda}
+ \left(\frac{1}{\sqrt{c n_0}}\right)^{1/(t+c)}.
+\]
+Choose $c=1/\log(n_0+2)$; the change in the exponent from $1/t$ multiplies the bound by at most a constant depending on $t$. Thus the expected vacuum error is at most
+\[
+ C_{\eta,\Lambda}\left(\frac{\log(n_0+2)}{n_0}\right)^{\eta/[2(1-\eta)]}.
+\]
+This is not asserted to be the optimal intermediate vacuum rate. The finite fit provides a constructive per-setting estimate, not an efficient global state-tomography algorithm. The accompanying reproducibility archive includes the moment-free countable fit (\texttt{CalibratedVacuumSharper.md}) and explicit finite interpolation chain with a weaker positive power of $n_0$ (\texttt{KnownPostControlEfficiency.md}). Both apply uniformly over the specified optical settings.
+
+In the upper protocols of Sections~4.2--4.3, allocate the same $n_0=\lfloor N/(K_0+1)^p\rfloor$ copies per setting, where $K_0$ now denotes the interpolation degree ($p=2m$ or $4m$). Replace the ideal vacuum-frequency estimator at that setting by the calibrated vacuum estimate. The known Gaussian normalization factors remain bounded. For some fixed $c_*>0$, the expected maximum nodal error is at most $C(K_0+1)^p n_0^{-c_*}$; this follows by summing the individual expected errors, absorbing the logarithm into a smaller positive exponent. Since the grid size is polynomial in the cutoff, the resulting statistical amplification remains polynomially small in $N$ by taking the constant in $L\asymp\log N/\log\log N$ or $L\asymp\log N$ sufficiently small. All deterministic interpolation tails and PT truncation biases are unchanged. This proves the matching upper rates. For the lower, the noisy adaptive transcript can be simulated from ideal PNR by the known classical channel at every step, using the same subsequent choices. Data processing transfers the ideal lower bounds, including centered nonidentifiability. The assumptions of fixed positive efficiencies and exact calibration are essential to this argument.
+\end{proof}
+
+\subsection{Calibrated binary displacement recovery}\label{sec:binary-calibrated}
+
+\begin{theorem}[Calibrated binary displacement]\label{thm:binary-calibrated}
+In the calibrated model of Theorem~\ref{thm:calibrated}, record only whether each $Y_j$ is zero. For bounded displacement-only controls, the minimax orders are exactly those in the first row of Theorem~\ref{thm:rates}, with nonadaptive binary upper bounds and adaptive lower bounds. The next subsection proves the corresponding squeezed binary rate by a different analytic argument.
+\end{theorem}
+
+\begin{proof}
+Put $\sigma=(\bigotimes_i\mathcal L_{\eta_i})(\rho)$, where $\mathcal L_{\eta_i}$ is the vacuum beam-splitter attenuation channel. Conditional zero-count probability is $(1-\eta_i)^{n_i}e^{-\lambda_i}$. The beam-splitter realization and displacement covariance therefore give the actual joint-zero probability after displacements as
+\[
+ e^{-\sum_i\lambda_i}\langle\sqrt{\eta}\,\alpha|\sigma|\sqrt{\eta}\,\alpha\rangle,
+\]
+up to the known sign convention for the applied displacement. Here $\sqrt{\eta}\,\alpha$ denotes coordinatewise rescaling. This identity holds for arbitrary joint input states. Each effective displacement disk has fixed positive radius, and the dark-count multiplier is known. Consequently the displacement interpolation of Section~4.2 estimates the lossy matrix entries for all occupations $n_i,k_i\leq T$ with expected maximum entry error
+\[
+ C\exp(O(T\log T))/\sqrt N+C\exp(-cT\log T).
+\]
+In particular this is $O(N^{-b})$ for some $b>0$ if $T$ is a sufficiently small constant times $\log N/\log\log N$. That entry estimate uses uniform analyticity and does not impose a moment assumption on $\sigma$. We must invert the loss without replacing the unknown source by a fictitiously supported cutoff.
+
+For each signed occupation-difference vector $\ell\in\mathbb Z^m$, put $a_i=|\ell_i|$, $\ell_i^+=\max(\ell_i,0)$ and $\ell_i^-=\max(-\ell_i,0)$. Define the analytic function
+\[
+ F_\ell^\rho(z)=\sum_{j\in\N^m}\rho_{j+\ell^+,j+\ell^-}
+ \prod_i\sqrt{\binom{j_i+a_i}{a_i}}\,z_i^{j_i}.
+\]
+By Hilbert--Schmidt Cauchy--Schwarz and the binomial series, its supremum on the closed radius-$r$ polydisk, $0<r<1$, is at most $\prod_i(1-r^2)^{-(a_i+1)/2}$. This also proves absolute locally uniform convergence. The exact beam-splitter map on a number vector is
+\[
+ |n\rangle\longmapsto\sum_{v=0}^n\sqrt{\binom nv\eta^v(1-\eta)^{n-v}}\,|v,n-v\rangle.
+\]
+After tracing the second mode its matrix-element formula, together with
+\[
+ \sqrt{\binom{j+a}{a}\binom{j+a+b}{b}\binom{j+b}{b}}
+ =\binom{j+b}{j}\sqrt{\binom{j+a+b}{a}},
+\]
+yields the identity
+\[
+ F_\ell^\sigma(u)=\left(\prod_i\eta_i^{a_i/2}\right)
+ F_\ell^\rho(1-\eta+\eta u),\qquad |u_i|<1.
+\]
+The rearranged sums converge absolutely: the bound just proved applies at radii $1-\eta_i+\eta_i|u_i|<1$, including with coefficients replaced by their magnitudes. The positive and negative signs of $\ell_i$ only select which matrix index is larger.
+
+\textit{Finite source fit.} Let $L\leq T\leq S_0$ and consider the feasible positive subnormalized source compression $X_0=P_{S_0}\rho P_{S_0}$. The binomial channel formula has weights, in one mode, $\eta^{(n+k)/2}(1-\eta)^j\sqrt{\binom{n+j}{n}\binom{k+j}{k}}$ multiplying source entries $\rho_{n+j,k+j}$. For $n,k\leq T$, use $\binom{n+j}{n}r^n\leq(1+r)^{n+j}$, choosing fixed $r>0$ with $q_*=(1-\min_i\eta_i)(1+r)<1$. For all $m$ modes the weights are at most $[(1+r)/r]^{mT}q_*^{\sum_i j_i}$. A source entry missing from $X_0$ must have some $j_i>S_0-T$, so the sum of these weights is bounded by a geometric tail. Since $|\rho_{n+j,k+j}|\leq1$, we have the uniform cutoff residual
+\[
+ \max_{n_i,k_i\leq T}|[\mathcal L(\rho)-\mathcal L(X_0)]_{n,k}|
+ \leq C\exp(CT-c(S_0-T)),
+\]
+where $\mathcal L=\bigotimes_i\mathcal L_{\eta_i}$ and $c=\log(1/q_*)>0$ when $q_*>0$; if all efficiencies are one the residual is zero.
+
+Fit a positive matrix $\rho'$ of trace at most one on the finite cutoff $S_0$ by minimizing the maximum real/imaginary component discrepancy between $\mathcal L(\rho')$ on the output cutoff $T$ and the estimated Hermitian lossy entries (the initial entry estimate need not be positive). This is a finite semidefinite program: use an epigraph variable, two real linear inequalities for each real and imaginary component, and the positive-semidefinite trace constraint. The finite attenuation coefficients are explicit binomial sums. Compactness gives attainment; deterministic tie-breaking can be made measurable since the binary-frequency data at fixed $N$ take finitely many values. An additive $N^{-1}$ objective tolerance also suffices, and explicit finite coefficients may be enclosed to precision making the discrepancy error $O(N^{-1})$ on the trace cap. Comparing to $X_0$ gives
+\[
+ \E\max_{n_i,k_i\leq T}|\sigma'_{n,k}-\sigma_{n,k}|\leq\epsilon_N,
+ \quad \epsilon_N=C(e_N+e^{CT-c(S_0-T)}+N^{-1}),
+\]
+where $e_N$ is the expected maximum lossy entry estimation error and $\sigma'=\mathcal L(\rho')$. The fitted $\rho'$ is extended by zero and has Hilbert--Schmidt norm at most one; hence the analytic estimates above apply to its generating functions unchanged. No moment constraint on the fit, or fictitious vacuum fill of its omitted source tail, is required.
+
+For all $a_i\leq L$, on $|u_i|\leq1/4$, split the generating-function difference into terms with every $j_i\leq T-L$ and the complementary terms. The first sum is bounded by the measured maximum entry discrepancy times $C\exp(CL)$: to see the finite weight sum, compare radii $1/4$ and $1/2$ and apply Cauchy--Schwarz to the geometric factors and the binomial series. The complementary sum has at least one $j_i>T-L$; the radius-$1/2$ bound and the additional factor $2^{-(T-L)}$ show its supremum is at most $C\exp(CL)2^{-(T-L)}$. These bounds hold simultaneously for all such differences. The exact attenuation identity implies that the expected initial supremum $E_0$ of $F_\ell^{\rho'}-F_\ell^\rho$ on the polydisk centered at $(1-\eta_i)_i$ with radii $\eta_i/4$ satisfies
+\[
+ \E E_0\leq C_\eta\exp(C_\eta L)(\epsilon_N+2^{-(T-L)}).
+\]
+The fixed loss prefactors cost at most $\exp(C_\eta L)$ in this estimate.
+
+For clarity, the analytic continuation to the origin is quantitative. Write $h=\min_i\eta_i/16$, $r=1-\min_i\eta_i/2$. Every radius-$4h$ disk about a real center in $[0,1-\eta_i]$ lies within $|z_i|<r$. Shrink the initial radii to $h$, and move each coordinate center toward zero in steps of at most $h$, holding the others in their current disks of radius $h$. At every move the radius-$4h$ supremum has deterministic bound $M_L=C_r\exp(C_r L)$. Hadamard's three-circle theorem bounds the radius-$2h$ supremum by the geometric mean of the radius-$h$ supremum and $M_L$; the next radius-$h$ disk is contained in the radius-$2h$ disk. This gives the same bound after taking suprema in the other coordinates. After a fixed total of $B$ moves, the final radius-$h$ polydisk around zero has supremum bounded by $M_L^{1-\theta}E_0^\theta$ with $\theta=2^{-B}>0$; it is valid simultaneously for all occupation differences in question. Jensen and Cauchy's coefficient estimate, with the binomial multipliers at least one, give
+\[
+ \E\max_{n_i,k_i\leq L}|\rho'_{n,k}-\rho_{n,k}|
+ \leq h^{-mL}C\exp(CL)(\epsilon_N+2^{-(T-L)})^\theta.
+\]
+All constants are uniform in the candidate and true state at fixed calibrations. These complex arguments are used only for bounds on fitted analytic functions; no complex physical action is required.
+
+Take $T=\lceil A L\rceil$ with fixed $A>1$ large enough to suppress the analytic tail exponentially in $L$, and $S_0=\lceil A_1T\rceil$ with $A_1$ large enough to suppress the additional finite-source residual after continuation. Then take $L=\lfloor c_0\log N/\log\log N\rfloor$ with $c_0$ sufficiently small relative to these constants and the calibrations. The statistical lossy entry error is polynomially small in $N$, so the right side above is $O(e^{-L})$. The finite PT trace-norm error is at most $(L+1)^{3m/2}$ times this entry error. Use the clipped logarithm of the finite partial-transpose norm of $P_L\rho'P_L$, and add the true source cutoff bias (\ref{eq:bias}). This gives the displacement-only upper. The lower is the ideal displacement adaptive PNR lower by classical thinning, dark-count insertion and coarsening, with subsequent decisions made from the simulated observed outcomes. The proof is specific to displacement covariance: squeezing does not commute with loss in the same way. The source SDP matrix dimension is $(S_0+1)^m=O((\log N/\log\log N)^m)$ and the number of entry constraints is $O((T+1)^{2m})$ for fixed mode count. No bound on numerical optimization runtime is asserted.
+\end{proof}
+
+\subsection{Calibrated binary squeezing: recovery through a Gaussian-kernel PDE}\label{sec:binary-squeeze}
+
+\begin{theorem}[Calibrated binary squeezing]\label{thm:binary-squeeze}
+Under the calibrated model of Theorem~\ref{thm:calibrated}, with both the fixed positive squeezing and displacement bounds, the minimax error using only on/off counts is exactly the second row of Theorem~\ref{thm:rates}. The upper is nonadaptive and uses only the joint-zero probability. Thus the two ideal counting rates persist even in the calibrated binary experiment.
+\end{theorem}
+
+\begin{proof}
+\textit{The actual probe graph.} Work first in one mode, put $l=1-\eta\in[0,1)$, and let $w$ denote the conjugated Bargmann variable, treated independently of $z$. The post-control no-click effect (before the scalar dark-count factor) is the conjugate of $l^H$. For independent complex parameters define
+\[
+ G(A,C,B,b,e;z,w)=\exp(Az^2/2+Cw^2/2+Bzw+bz+ew).
+\]
+Let $H_\rho(A,C,B,b,e)$ denote its operator trace pairing with $\rho$. More precisely the operator matrix entries are the kernel coefficients multiplied by $\sqrt{n!k!}$, and the pairing uses $\rho_{k,n}$. In several modes use the product kernels. On compact parameter neighborhoods with $|A|+|B|<1$, $|C|+|B|<1$ uniformly strict, the kernels are Hilbert--Schmidt: their squared magnitudes times the Bargmann measures are bounded by integrable, strictly negative quadratic Gaussian majorants. Slightly larger compact neighborhoods justify analytic differentiation by Cauchy's formula. Since $\norm\rho_{\HS}\leq1$, all these holomorphic trace-pairing bounds are uniform over the unknown density.
+
+For a complex squeeze parameter $a$ with $|a|=\tanh|r|$, put $s_a=\sqrt{1-|a|^2}$ and $c_a=(1-|a|^2)^{1/4}$. A convention for the squeeze kernel is $c_a\exp(az^2/2+s_a zw-\bar a w^2/2)$. In the Bargmann composition $S^*l^H S$ the intermediate Gaussian exponent (in the integration variable $y$) is
+\[
+ \bar a\bar y^2/2+al^2y^2/2+s_a z\bar y+s_a lwy.
+\]
+Integration against $e^{-|y|^2}d^2y/\pi$ gives
+\[
+ \frac{\exp\{[al^2(s_a z)^2+\bar a(s_a lw)^2+2s_a^2lzw]/[2(1-l^2|a|^2)]\}}
+ {\sqrt{1-l^2|a|^2}}.
+\]
+This is the two-real-variable Gaussian integral by completion of the square. Multiplication by the outside prefactor and exponential $c_a^2\exp(-az^2/2-\bar a w^2/2)$ gives the kernel $G$ with $b=e=0$ and
+\[
+ A=\frac{-a(1-l^2)}{1-l^2|a|^2},\quad
+ C=\frac{-\bar a(1-l^2)}{1-l^2|a|^2},\quad
+ B=\frac{l(1-|a|^2)}{1-l^2|a|^2},
+\]
+up to the known positive scalar $c_a^2/\sqrt{1-l^2|a|^2}$. This includes $l=0$ with the convention for the vacuum projector. Displacement conjugation of the kernel by $D(\delta)$ transforms it into
+\[
+ e^{-|\delta|^2+\delta z+\bar\delta w}G(A,C,B,0,0;z-\bar\delta,w-\delta).
+\]
+Hence $b=(1-B)\delta-A\bar\delta$, $e=(1-B)\bar\delta-C\delta$, with the same quadratic parameters and another known nonzero scalar analytic near zero. These effects are physically attained using action $S D(-\delta)$, rewritten in the allowed order by the Bogoliubov displacement covariance; the resulting displacement magnitude is at most $e^{|r|}|\delta|$. The physical cube can therefore be taken sufficiently small inside any fixed positive budgets. Include the scalar $e^{-\lambda}$ in the known normalization.
+
+Complexify the four real coordinates of $a,\delta$. The formal conjugates become independent holomorphic coordinates. The map to $(A,C,b,e)$ has invertible Jacobian at the origin: its diagonal factors in those coordinates are $-(1-l^2),-(1-l^2),1-l,1-l$. The holomorphic inverse function theorem gives a local analytic chart, in which the actual probe lies on the graph $B=B(A,C)$, independent of $b,e$, with $B(0,0)=l$ and $B_A(0,0)=B_C(0,0)=0$. This is a graph of actual mixed Gaussian effects, not an assertion that loss and squeeze commute. Take a product of these charts across modes.
+
+\textit{The analytic Cauchy estimate.} Direct kernel differentiation gives two linear identities in each mode,
+\[
+ H_B=H_{be},\qquad H_{BB}=4H_{AC}.
+\]
+For a difference $H=H_\rho-H_{\rho'}$ straighten one graph by setting $u(A,C,t,b,e)=H(A,C,B(A,C)+t,b,e)$, with other modes spectators. Partial derivatives at fixed $B$ correspond to $\partial_A-B_A\partial_t$ and $\partial_C-B_C\partial_t$. Thus
+\[
+ (1-4B_AB_C)u_{tt}=4u_{AC}-4B_Cu_{At}-4B_Au_{Ct}-4B_{AC}u_t.
+\]
+The leading normal coefficient is nonzero near the origin. On a fixed small chart all divided coefficients are bounded analytic functions independent of $t$. On $t=0$ the normal derivative $u_t$ is $u_{be}$, so the graph data determine it and control it by Cauchy's estimate on a smaller fixed polydisk.
+
+Here is an explicit quantitative continuation step, rather than an invocation of qualitative uniqueness. The vector $V=(u,u_t,u_A,u_C)$ satisfies $\partial_t V=PV$ for a matrix $P$ of first-order differential operators in $A,C$, with bounded holomorphic coefficients independent of $t$. Its first row is $u_t$, second is the solved equation above, and third and fourth are $\partial_Au_t,\partial_Cu_t$. The other variables remain spectators. On concentric $A,C$ disks of radii $r<R$ within the chart, Cauchy's estimate gives $\norm{Pv}_r\leq C\norm v_R/(R-r)$ for $R-r\leq1$, where the norm means supremum of all components. Applying it along $n$ evenly spaced nested radii yields
+\[
+ \norm{P^n V(0)}_r\leq (Cn/(R-r))^n\norm{V(0)}_R.
+\]
+The actual Taylor derivatives in $t$ equal $P^nV(0)$ by induction, and $n!\geq(n/e)^n$. The Taylor series on a sufficiently small fixed disk $|t|\leq r_t$ is absolutely bounded by $2\norm{V(0)}_R$, with $r_t$ also inside the known holomorphy domain. Cauchy's estimate in $A,C,b,e$ on successively smaller fixed graph-coordinate disks bounds $V(0)$ by a constant times the graph-data supremum. Thus, mode by mode, the difference on a fixed complex neighborhood of the graph is bounded by a constant times the initial graph difference. At successive modes, earlier small $t$-disks and later graph variables are merely spectators. Shrink $A,C$ if necessary so $|B(A,C)-l|<r_t/2$; this gives a full parameter polydisk near $B_i=l_i$ for all modes.
+
+Now continue each $B_i$ from $l_i$ to zero, holding the other parameters in sufficiently small disks. Because $l_i<1$, all radius-$4h$ disks about the interval $[0,l_i]$ lie within the uniform Hilbert--Schmidt domain for some fixed $h>0$. Starting from a radius-$h$ disk, at each center move by at most $h$; the three-circle estimate on radii $h,2h,4h$ bounds the next radius-$h$ supremum by the geometric mean of the previous one and a fixed global analytic bound. There are finitely many moves independent of $N$, states and occupation cutoff. We obtain on a fixed full polydisk about $A=C=B=b=e=0$ the bound $C\Delta^\gamma$, with $\gamma>0$ fixed and $\Delta$ the initial complex graph supremum. This applies to arbitrary state differences.
+
+\textit{Actual binary data and finite source fit.} Choose a fixed tiny real physical cube in the four coordinates per mode, scaled to $[-1,1]^{4m}$. Observe only joint-zero indicators on its degree-$K$ Cartesian grid with equal repetitions, removing the known bounded scalar factors. Let $E_j$ be the scaled Hermitian effect at node $j$. The physical cube may be shrunk until all its kernel parameters have $|A_i|+|B_i|,|C_i|+|B_i|\leq1-\varepsilon$ for a fixed $\varepsilon>0$. Choose fixed $g>0$ with $e^{2g}(1-\varepsilon)<1$. Rescaling the Bargmann variables $z_i,w_i$ by $e^g$ retains a uniform integrable Gaussian majorant. In the Fock basis this proves the actual weighted coefficient bound
+\[
+ \sum_{n,k}e^{2g(|n|+|k|)}|(E_j)_{n,k}|^2\leq C,
+ \qquad |n|=\sum_i n_i.
+\]
+This is a coefficient estimate, not a domain assumption on unbounded operators. Since excluded entries have $|n|+|k|>S_0$, it implies $\norm{E_j-P_{S_0}E_jP_{S_0}}\leq C e^{-gS_0}$ uniformly (bound the operator norm by the Hilbert--Schmidt norm). Thus $X_0=P_{S_0}\rho P_{S_0}$ predicts the true data with error at most $Ce^{-gS_0}$, uniformly over arbitrary source densities.
+
+Let $\widehat q_j$ be the empirical scaled joint-zero frequencies. On cutoff $S_0$, minimize $t$ over positive $\rho'$ of trace at most one and $t\geq0$, subject to
+\[
+ -t\leq\Tr(\rho' P_{S_0}E_j P_{S_0})-\widehat q_j\leq t
+ \qquad \text{for each grid node }j.
+\]
+All coefficients are explicit finite expansions of the known analytic kernel. The finite semidefinite program can use the same deterministic tie-breaking and additive $N^{-1}$ tolerance as in the displacement case; known matrix elements may be enclosed to operator-norm error $O(N^{-1})$ without worsening the estimate on the trace cap. Comparing to $X_0$ gives expected maximum nodal discrepancy from the true source at most
+\[
+ C\{(K+1)^{4m}/\sqrt N+e^{-gS_0}+N^{-1}\}
+\]
+when $N\geq2(K+1)^{4m}$. Extending $\rho'$ by zero, it is positive subnormalized and $\norm{\rho'}_{\HS}\leq1$. All previous uniform kernel and PDE estimates used only this Hilbert--Schmidt bound and linear trace pairing, not normalization equality; they apply unchanged to the difference. These are actual real settings only. Both functions in complexified physical coordinates are uniformly analytic on an unscaled fixed polydisk of radius $U>0$. If the physical real cube radius $r_0$ is so small that $(2e)^{4m}r_0/U\leq1/2$, the Taylor-tail estimate and tensor Lagrange interpolation of Section~4.1 also hold on the \emph{complex} scaled unit polydisk: the Taylor tail is a geometric series there, and coefficient norm controls the interpolant supremum. The expectation of the sup difference is therefore bounded by
+\[
+ C\left[(2e)^{4mK}\{(K+1)^{4m}/\sqrt N+e^{-gS_0}+N^{-1}\}+2^{-K}\right].
+\]
+The inverse analytic chart maps a sufficiently small fixed graph-coordinate polydisk into this complexified physical polydisk. The same bound controls its graph discrepancy. No complex-valued setting is measured.
+
+After the preceding continuation set $B_i=0$. The kernel factors into independent quadratic-exponential Bargmann kets in $z_i,w_i$. The selected monomials $A_i^{\lfloor n_i/2\rfloor}b_i^{n_i\bmod2}$ and $C_i^{\lfloor k_i/2\rfloor}e_i^{k_i\bmod2}$ isolate $\rho_{k,n}$ with exactly the central-binomial amplitude factors of (10); their inverse product is at most $(L+1)^m$ for $n_i,k_i\leq L$, with total monomial degree at most $m(L+1)$. Cauchy's estimate at the final fixed positive-radius polydisk, and Jensen for the finite continuation exponent, give
+\[
+ \E\max_{n_i,k_i\leq L}|\rho'_{n,k}-\rho_{n,k}|
+ \leq C e^{CL}\left[(2e)^{4mK}\{(K+1)^{4m}/\sqrt N+e^{-gS_0}+N^{-1}\}+2^{-K}\right]^\gamma.
+\]
+With $K=\lceil A_0L\rceil$, choose fixed $A_0$ sufficiently large that the analytic tail after amplification decays exponentially in $L$. Then choose $S_0=\lceil A_1L\rceil\geq L$ so $\gamma(gA_1-4m A_0\log(2e))$ exceeds the exponential coefficient cost by at least two. Take $L=\lfloor c_0\log N\rfloor$ for sufficiently small fixed $c_0$ relative to these choices. Then the expected maximum entry error is $O(e^{-L})$, and the grid sample budget holds for large $N$. The PT trace norm on the finite compression costs only $(L+1)^{3m/2}$ in this error, and the actual source cutoff bias is (\ref{eq:bias}); the same clipped logarithm outputs the claimed rates. The lower is transferred from the ideal adaptive PNR model by the known outcome channel. The source SDP dimension $(S_0+1)^m=O((\log N)^m)$ and constraint count $O((K+1)^{4m})$ are polynomial in $\log N$ at fixed mode count. The constants depend on fixed calibration and control bounds, and no numerical optimization runtime bound is claimed.
+\end{proof}
+
+\section{Collective benchmarks and the role of the second party}\label{sec:collective}
+
+The preceding exact optical rates concern arbitrary input states. This section distinguishes them from the unrestricted collective information limit.
+
+\begin{theorem}[Critical collective rate]\label{thm:critical}
+For $\beta>1$, on the total moment class $\mathcal C_{f_{d,\beta}}(M)$ the unrestricted collective minimax expected absolute error is
+\[
+ R_N\asymp (\log N)^{-(\beta-1)/2}.
+\]
+\end{theorem}
+\begin{proof}
+The lower follows from (\ref{eq:logmod}) and the pure vacuum comparison. For the upper, truncate to $D=(L+1)^m$ Fock labels. Estimate each diagonal entry by its coordinate projection and each real and imaginary off-diagonal part by the corresponding Hermitian matrix-unit sum or difference, extended by zero on the complement. The $D^2$ real observables have operator norm at most one. Allocate $\lfloor N/D^2\rfloor$ copies per observable. The expected squared HS error of the finite Hermitian estimate is $O(D^4/N)$, hence expected PT trace-norm error $O(D^{5/2}/\sqrt N)$. Choose $L=\lfloor N^{1/(10m)}\rfloor$. The finite measurement error is polynomially small; (\ref{eq:bias}) is $O((\log N)^{-(\beta-1)/2})$. The clipped logarithm gives the conclusion.
+\end{proof}
+
+This elementary upper uses general joint Fock matrix-element measurements on single copies, not necessarily Gaussian optical controls. At this critical moment, the logarithm versus iterated logarithm gap in the bounded-counting rates is exact.
+
+\begin{theorem}[Pure-state algebraic rate]\label{thm:pure}
+Let $a=(s-d)/(2(s+2d))$, $s>d$. Using the stated finite-dimensional fidelity estimation bounds of Wang \cite{WangFid,WangLower}, the pure-state collective minimax error for the total-moment class satisfies
+\[
+ c N^{-a}[\log(N+2)]^{-\min(4a,1)}\leq R_{N,\rm pure}\leq C N^{-a}.
+\]
+The same holds on the pure-state one-sided moment class. The upper only requires copies of the reduction to the smaller party. For general mixed states the lower remains valid but the upper is not asserted. Both bounds use the specified recent finite-dimensional preprint theorems; the independent rank-pair lower in Appendix~A.3 does not use the spectral-estimation lower theorem.
+\end{theorem}
+The proof is in Appendix~\ref{app:pure}. The lower imports the finite-dimensional root-fidelity lower bound at fixed and decreasing accuracy, not a conjectural inference from the trace modulus. It accounts for joint access to both purifying parties and all copies. A weaker lower with exponent $(s-d)/(2(s+d))$ is shown there directly by finite representation theory without the recent fidelity lower bound.
+
+\begin{theorem}[One-sided mixed-state failure]\label{thm:oneside}
+For $s>d$ and $M>1$, on the class of arbitrary mixed states satisfying only $\Tr(1+H_A)^s\rho\leq M$, the unrestricted collective minimax error is bounded below by a positive constant independent of $N$.
+\end{theorem}
+\begin{proof}
+Choose two logical levels $|0\rangle,|1\rangle$ in $A$ (vacuum elsewhere) and $0<t\leq1/2$ so $t^2(2^s-1)\leq M-1$. Choose $K$ disjoint pairs $|b_{j,0}\rangle,|b_{j,1}\rangle$ of orthogonal Fock states on $B$. Compare
+\[
+ \rho_{\theta}=\frac1K\sum_j |\psi_j\rangle\langle\psi_j|,quad
+ \psi_j=\sqrt{1-t^2}|0,b_{j,0}\rangle+t e^{i\theta_j}|1,b_{j,1}\rangle
+\]
+with the mixture in which each pair is dephased. All meet the one-sided cap. Orthogonality of the $B$ flag spaces survives PT, so the logarithmic negativity of the first state is $\log(1+2t\sqrt{1-t^2})$ and the dephased mixture is separable. Sample each $\theta_j$ independently and uniformly once for the unknown state, not once per copy. In the $N$-copy prior average, decompose into ordered orthogonal flag sequences. On sequences without repetitions the phase average coincides exactly with the dephased model; elsewhere trace distance is bounded by one in the half-norm convention. The averaged quantum trace distance is therefore at most $N(N-1)/(2K)$, by the repeated-flag union bound. Choose arbitrarily large $K$ for each $N$ and apply the two-prior testing lower bound.
+\end{proof}
+
+Thus a one-sided moment condition gives a strong deterministic modulus but not uniform mixed-state estimation in the absence of control on the other subsystem. Total-energy control precludes the hidden arbitrarily large flag space. Further bounds for total-moment general mixed states and ideal phase-sensitive readout are in Appendices~\ref{app:mixed} and \ref{app:other}. For the polynomial mixed collective rate a gap remains; the bounded-control rates in Theorem~\ref{thm:rates} and the logarithmically corrected critical rates are sharp.
+
+\appendix
+\section{Pure-state collective proofs}\label{app:pure}
+
+\subsection{Upper bound by finite fidelity estimation}
+
+For pure inputs $t_\rho=\norm{C_\psi}_1=\Tr\sqrt{\rho_A}$ satisfies $1\leq t_\rho\leq T_0:=\sqrt{M\Tr(1+H_A)^{-s}}$. With $P$ the smaller-party cutoff at total occupation $L$, weighted Cauchy--Schwarz gives
+\[
+ 0\leq t_\rho-\norm{PC_\psi}_1\leq
+ \sqrt{M\Tr (I-P)(1+H_A)^{-s}}\leq C L^{-(s-d)/2}.
+\]
+Discard $B$ and apply the coherent compression channel that retains the entire $P$ block and sends its complement probability to one orthogonal sink. The reduced density becomes $\rho'=(P\rho_AP)\oplus\Tr((I-P)\rho_A)$, dimension $D+1$, $D=\binom{L+d}{d}$. Against known reference $\sigma=P/D$, the root fidelity is $F(\rho',\sigma)=D^{-1/2}\Tr\sqrt{P\rho_AP}=D^{-1/2}\norm{PC_\psi}_1$. Wang's finite-dimensional known-reference theorem \cite[Thm.~3.1]{WangFid} supplies additive accuracy $\eps$ with constant success from $O(D^2/\eps^2)$ copies.
+
+We convert fixed-confidence scalar accuracy to expected error at the same order of copies. At scales $\eps_j=2^j\eps_0<1$, take fresh $O(j+1)$ repetitions and their median, with failure probability at most $2^{-3j-3}$. Clip each median to $[0,1]$ and form its radius-$\eps_j$ interval there; append the terminal interval $[0,1]$. Choose any point in the intersection of all intervals from the smallest index for which the intersection is nonempty. If all estimates from $j$ onwards are correct, the true value is in that intersection and the chosen output lies in interval $j$. Thus $\Pr(|\widehat F-F|>2\eps_j)\leq C2^{-3j}$. Dyadic tail summation gives $\E|\widehat F-F|\leq C\eps_0$, and total sample cost $\sum_j O((j+1)D^2/\eps_j^2)=O(D^2/\eps_0^2)$.
+
+Set $\eps_0=L^{-s/2}$ and multiply the fidelity estimator by $\sqrt D$, then clip to $[1,T_0]$ and take twice its logarithm. The expected error, including truncation, is $O(L^{-(s-d)/2})$. The required copies are $O(L^{2d+s})$. Taking $L$ of order $N^{1/(s+2d)}$ proves the upper bound with no confidence logarithm.
+
+\subsection{A common spectral experiment inside a coherent shell}
+
+Use the equal-length product shells of dimension $D=L^d$ described earlier, and probability weight $p=c^2L^{-s}$ with the same moment budget. For any finite density $\omega$ on $\C^D$, choose a pure shell vector $\Phi$ with Schmidt amplitudes $\sqrt{\lambda_i(\omega)}$. Take an ensemble of states
+\[
+ \psi=\sqrt{1-p}|0,0\rangle+\sqrt p\, e^{i\theta}(U\otimes V)\Phi,
+\]
+where $U,V$ are independent Haar shell unitaries and $\theta$ is an independent uniform phase, drawn once and held fixed for all copies. Each state obeys the total moment cap. Write $F=\Tr\sqrt\omega/\sqrt D$ and $b_0=\sqrt{pD}\leq1/4$. Its target is exactly $2\log(\sqrt{1-p}+b_0F)$.
+
+Average the $N$ copies over the single random phase. Expanding the tensor product over subsets of shell positions, this removes cross terms only between different cardinalities, preserving all same-count coherences. Conditional on $k$ shell positions, the normalized insertion map from the $k$-copy shell space into $N$ copies sums over all $\binom Nk$ ordered insertions with equal amplitudes and vacuum elsewhere. This is a fixed isometry because distinct insertion supports are orthogonal. Thus the averaged input is an orthogonal direct sum with common weights $\Pr(K=k)$ for $K\sim\operatorname{Bin}(N,p)$.
+
+We analyze the full joint Haar average in each $k$-copy block. Schur--Weyl duality decomposes each local $D$-dimensional tensor power as $\bigoplus_\lambda U_\lambda(D)\otimes V_\lambda$, $\lambda$ a partition of $k$, with $V_\lambda$ the symmetric-group irreducible space of dimension $f_\lambda$. In conjugate Schur bases on the two parties, the $k$-copy Schmidt coefficient matrix is the tensor power of $\operatorname{diag}\sqrt{\lambda_i(\omega)}$. It commutes with permutations, and hence has blocks $C_\lambda\otimes I_{V_\lambda}$. Vectorization has squared block norm $f_\lambda\Tr(C_\lambda^* C_\lambda)$, which is exactly the weak Schur outcome probability of $\omega^{\otimes k}$. Independent local Haar averages remove different-$\lambda$ cross terms and depolarize the $U_\lambda(D)$ factors. The normalized maximally entangled vector of the two $V_\lambda$ spaces is unchanged. Conditional on $\lambda$ the resulting joint state is fully specified independently of the spectrum. This explicit joint twirl is essential: access to both parties cannot in general be replaced by discarding one, but can be simulated here by weak Schur sampling on the unknown reduced density \cite{Keyl,OWSpectrum} together with the known conditional state and insertion isometry.
+
+\subsection{Spectral-estimation lower bound}
+
+The external input is Wang \cite[Thm.~5.18]{WangLower}: for fixed sufficiently small $\eps>0$, estimating root fidelity $F(\omega,I_D/D)=\Tr\sqrt\omega/\sqrt D$ to accuracy $\eps$ with probability at least $2/3$ for every density requires $\Omega(D^2/\log^4D)$ copies. For arbitrary sufficiently small positive $\eps$ the stated lower is $\Omega(D^2/[\eps^2\log^2 D\max(1,\eps^2\log^2 D)])$. Clip the estimated EN in the previous ensemble to its possible interval as $F$ ranges from zero to one, then invert. The inverse is Lipschitz with constant at most $1/b_0$. Hence, if worst-case EN expected error were at most $\eps b_0/10$, its simulated fidelity estimator would have expected error at most $\eps/10$, success at least $.9$ by Markov.
+
+To implement the simulation using only copies of unknown $\omega$, draw $K$ binomially and abort if $K>n:=\lceil100Np\rceil$ (probability at most $.01$). Otherwise Schur sample on $K$ input copies, prepare the known conditional twirled state just described, and apply the hypothesized estimator. This uses at most $n$ copies of $\omega$, no purification oracle; the finite computation cost is unrestricted. Its success probability is at least $.89$. Now choose
+$L\asymp [N\log^4(N+2)]^{1/(s+2d)}$ with sufficiently large constant. Then $n$ is below the external sample bound for large $N$ because $Np\asymp NL^{-s}$ and $D^2/\log^4D\asymp L^{2d}/\log^4L$. This contradiction proves $R_N\geq c b_0=c' L^{-(s-d)/2}$, giving the fixed-accuracy lower $cN^{-a}[\log(N+2)]^{-4a}$. Alternatively choose $\eps=c/\log D$ with fixed sufficiently small $c>0$. The cited finite-dimensional lower becomes $\Omega(D^2)$, and $L\asymp N^{1/(s+2d)}$ with large fixed proportionality constant makes the simulated sample budget smaller. The contradiction now gives $R_N\geq c\eps b_0\geq c'N^{-a}/\log(N+2)$. Combining the two bounds proves Theorem~\ref{thm:pure}, improving the logarithm when $s>4d$. The lower holds for the total-moment class and consequently the larger one-sided pure class.
+
+A self-contained weaker lower uses only the two shell ranks $h=r,2r$ with $r=\lfloor D/2\rfloor$, maximally entangled on rank $h$ before the Haar rotations. The Schur distribution conditional on $k$ is $p_h(\lambda)=f_\lambda\dim U_\lambda(h)/h^k$. Let $q(\lambda)=f_\lambda^2/k!$ be Plancherel. For real symmetric-group characters $\chi_\lambda$ and cycle count $c(\pi)$,
+\[
+ \frac{p_h(\lambda)}{q(\lambda)}
+ =\sum_{\pi\in S_k}h^{c(\pi)-k}\frac{\chi_\lambda(\pi)}{f_\lambda}.
+\]
+Grouping by conjugacy class, character column orthogonality yields
+\[
+ 1+\chi^2(p_h\Vert q)=\sum_{\pi\in S_k}h^{-2(k-c(\pi))}
+  =\prod_{j=0}^{k-1}(1+j/h^2).
+\]
+The final product follows by inserting the next symbol as a new cycle or in an existing cyclic location. For $k\leq r/4$ both chi-square divergences are at most $e^{1/32}-1<1/16$, so $\TV(p_r,p_{2r})\leq1/4$. If $Np/r\leq1/100$, the binomial count exceeds $r/4$ with probability at most $1/25$. Hence the full prior-averaged quantum trace distance is less than $1/2$. Their target gap is
+$2\log[(\sqrt{1-p}+\sqrt{2rp})/(\sqrt{1-p}+\sqrt{rp})]\asymp\sqrt{pr}$. Taking $L\asymp N^{1/(s+d)}$ yields the stated self-contained rank-pair lower. The finite-dimensional rank-testing mechanism has established precursors \cite{OWSpectrum}; the present uses retain the coherent vacuum-shell portion under the phase average.
+
+\section{Additional collective mixed-state bounds}\label{app:mixed}
+
+We give bounds, not matching minimax exponents, for the total polynomial moment class with $m=d+b$, where $b=m_B\geq d$. The following bounds are useful for comparing the roles of the two subsystem sizes.
+
+\begin{proposition}[Effective-rank upper]
+For general mixed states $R_N\leq C N^{-(s-d)/(2s+3m)}$ under unrestricted collective measurement.
+\end{proposition}
+\begin{proof}
+Use the joint cutoff $P_L$ of dimension $D=(L+1)^m$ and replace discarded probability by vacuum. The density $\rho_L$ meets the moment bound; (\ref{eq:bias}) with the harmless added vacuum mass bounds its PT error by $C L^{-(s-d)/2}$. A lower total-occupation cutoff of order $\eps^{-1/s}$ has dimension at most $C\eps^{-m/s}$ and discards probability at most $\eps$. By the Ky Fan maximum principle the spectral tail beyond some $k\leq\min(D,C\eps^{-m/s})$ is at most $\eps$. The expected trace-norm principal-component estimator of O'Donnell and Wright \cite[Thm.~1.5]{OWTom} yields
+$\E\norm{X-\rho_L}_1\leq\sum_{i>k}\lambda_i(\rho_L)+6\sqrt{kD/N}$.
+This effective-rank use of the moment constraint follows the state-tomography approach of \cite{Mele}. Fit $X$ to the nearest member of a fixed finite $\eps$-net of the physical compact moment class on the cutoff, with a fixed tie-break. Its expected trace error is bounded by twice that of $X$ plus $\eps$, and it meets the moment constraint for every output. Equation (\ref{eq:modulus}) and Jensen with exponent $1-d/s$ bound its expected PT error by $O(\eps^{1-d/s})$. Set $\eps=L^{-s/2}$; the required copies are $O(D\eps^{-2-m/s})=O(L^{s+3m/2})$. Choosing $L$ of the corresponding order proves the claim.
+\end{proof}
+
+\begin{proposition}[Hidden-flag lower]
+For general mixed states, without using recent spectral lower bounds,
+\[
+ R_N\geq c N^{-(s-d)/(s+(b+d)/2)}.
+\]
+\end{proposition}
+\begin{proof}
+Use $D=L^d$ logical labels and $K=L^{b-d}$ additional orthogonal $B$ flags, with all coordinates in the shell interval $[L,2L-1]$. Set $r=\lfloor D/2\rfloor$, $p=c^2L^{-s}$. For $h=r$ or $2r$ take an equal classical mixture of rank-$h$ maximally entangled logical shell states in the $K$ flags, with independent local Haar rotations per flag, and mix this state with vacuum of weight $1-p$. The total moment bound holds since shell occupations are at most $2(d+b)L$. Orthogonal flags give PT trace norm $1-p+ph$ and target gap of order $pr$. In $N$ iid copies the flag counts $k_j$ are multinomial, each flag with probability $p/K$. Conditional on the ordered flag sequence, the joint prior averages are products of the Schur blocks of Appendix~\ref{app:pure}. Put $X=\sum_j k_j(k_j-1)$. Multiplicativity of one plus chi-square gives conditional chi-square against product Plancherel at most $\exp(X/(2h^2))-1$. When $X\leq r^2/16$, conditional TV between the hypotheses is at most $1/4$. Moreover $\E X=N(N-1)p^2/K$. Choose $L$ such that $Np\leq r\sqrt K/40$; Markov bounds the complementary count event by $.01$. The full prior TV is less than $1/2$. Taking $L\asymp N^{1/(s+(b+d)/2)}$ and applying the testing bound gives the claim.
+\end{proof}
+
+Here is another lower by a finite trace-distance transfer, using \cite[Thm.~5.14]{WangLower}. Let $0\leq c_0\leq d$, $c_0<b$. Given an unknown density $\omega$ on $D$ dimensions and $\mu=I_D/D$, prepare the equal mixture $|+\rangle\langle+|\otimes\omega$ and $|-\rangle\langle-|\otimes\mu$ with a classical coin, using at most one unknown copy. Apply a fixed isometry copying the qubit label into two correlated local sectors. The resulting density $\tau$ on the $00,11$ sectors has diagonal blocks $(\omega+\mu)/4$ and off-diagonal blocks $(\omega-\mu)/4$. Under $A$-PT the latter move into the otherwise empty $01,10$ sector, so
+\[
+ \norm{\tau^\Gamma}_1=1+\tfrac12\norm{\omega-\mu}_1=1+T,
+ \quad T=\tfrac12\norm{\omega-\mu}_1.
+\]
+Tensor a fixed maximally entangled rank-$r$ state and embed the logical dimensions $2r$, $2rD$ in the two physical shells; take $r\asymp L^{c_0}$, $D\asymp L^{b-c_0}$ with floors and fixed constants ensuring $2r\leq L^d$, $2rD\leq L^b$. Mix with vacuum of weight $1-p$, $p\asymp L^{-s}$. The moment constraint is again uniform. The target is exactly $\log(1-p+pr(1+T))$ and the inverse from this target interval is $O(1/(pr))$-Lipschitz. Simulating an $N$-copy estimator uses at most a binomial number of input copies of $\omega$; cap at $\lceil100Np\rceil$ and abort with probability at most $.01$ as above. The cited theorem gives a fixed-error lower $\Omega(D^2/\log^4D)$, and at accuracy $\eps=c/\log D$ it gives $\Omega(D^2)$. The same two cutoff choices as in Appendix A.3, now with $Np\asymp NL^{-s}$ and $D^2\asymp L^{2(b-c_0)}$, yield for $v=(s-c_0)/(s+2(b-c_0))$
+\[
+ R_N\geq c N^{-v}[\log(N+2)]^{-\min(4v,1)}.
+\]
+Indeed, the inverse Lipschitz bound means the target error for the contradiction is of order $pr$ at fixed accuracy and $pr/\log D$ at the latter accuracy.
+This conditional mixed lower with $c_0=d<b$ is slower in polynomial order than the pure-state upper when $b>s/2+3d$. The exponent $(s-c_0)/(s+2(b-c_0))$ is monotone in $c_0$, with derivative of sign $s-2b$: for $d<b$, the strongest choice among these bounds is $c_0=0$ if $s>2b$, and $c_0=d$ if $s<2b$ (both agree at equality). Independently of the finite-dimensional lower preprint, Proposition~B.2 gives a slower mixed rate than the pure upper if $b>2s+7d$, by comparing $(s-d)/(s+(b+d)/2)$ with $(s-d)/(2(s+2d))$. That separation uses only the cited finite-dimensional fidelity upper theorem and the self-contained hidden-flag lower. For the three lower terms in the overview table, the hidden-flag term is at least as strong as the independent rank-pair term exactly when $b\geq2s+3d$. Among all three, $P_N$ is strongest for $b<2s+7d$, and the hidden-flag term for $b\geq2s+7d$ (at equality the latter avoids the logarithmic loss). Thus a substantial imbalance can produce a genuine statistical separation of pure and general mixed classes. No optimal mixed-state power is inferred.
+
+\section{Ideal phase-sensitive measurements beyond bounded counting}\label{app:other}
+
+For completeness, two other ideal optical measurements attain the sharp critical logarithmic rate. Straeter, Tsesmelis and Kwek \cite{STK} use randomized homodyne data to estimate second and third partial-transpose moments for entanglement detection and a negativity lower bound. Here the target is the entire PT trace norm, with a uniform absolute-risk goal, not the violation of a fixed moment witness. The polynomial-moment upper bounds derived below are not asserted optimal.
+
+\paragraph{Randomized local homodyne.}
+Choose one independent uniform phase per mode in $[0,\pi)$ and measure the corresponding quadrature. The standard ideal homodyne pattern functions $F_{nk}$ have expectations equal to density elements and satisfy
+$\sum_{n,k\leq L}\sup |F_{nk}|^2\leq C(L+1)^{7/3}$ \cite[Lemma~3.1]{Artiles}. Their weak measurement integrals are matrix units. Tensoring the functions therefore gives unbiased multi-mode matrix-element snapshots even for entangled states; no independence of the outcomes is assumed. The expected HS error of the $N$-sample average is bounded by $C(L+1)^{7m/6}/\sqrt N$, by the pointwise bound on its squared HS norm and independence across copies. PT trace error is at most $C(L+1)^{5m/3}/\sqrt N$. Balancing (\ref{eq:bias}) for $s>d$ yields the upper $C N^{-(s-d)/(2(s-d+10m/3))}$. For the logarithmic weight choose $L=N^c$ with small fixed positive $c<3/(10m)$ to obtain the matching critical rate $(\log N)^{-(\beta-1)/2}$.
+
+\paragraph{Unbounded displaced parity.}
+On each mode sample $\alpha\in\C$ independently with density
+$q_L(\alpha)=[\pi (L+1)]^{-1}(1+|\alpha|^2/(L+1))^{-2}$ and measure displaced photon-number parity. This allows unbounded displacements and is not the bounded experiment considered above. In the convention $W_X(\alpha)=(2/\pi)\Tr(X\Pi(\alpha))$, $\Pi(\alpha)=D(\alpha)(-1)^H D(\alpha)^*$, Moyal overlap is $\Tr(X^*Y)=\pi\int\overline{W_X}W_Y$ \cite{BW}. For multi-mode $A=|n\rangle\langle k|$ and joint parity product $Y\in\{-1,1\}$ the snapshot
+$2^m\overline{W_A(\alpha)}Y/\prod_j q_L(\alpha_j)$ is unbiased for $\rho_{n,k}$.
+For one-mode Fock matrix units with $n,k\leq L$, $\norm{W_A}_2=\pi^{-1/2}$. The identity
+$\alpha W_A=(W_{a_{\rm ann}A}+W_{Aa_{\rm ann}})/2$ follows from the displaced parity anticommutator. The ladder bounds give $\norm{\alpha W_A}_2\leq\sqrt{L+1}/\sqrt\pi$ and $\norm{\alpha^2 W_A}_2\leq(L+2)/\sqrt\pi$. Thus $\int |W_A|^2/q_L\leq C(L+1)$. Tensoring and summing over all finite matrix entries gives snapshot HS second moment at most $C(L+1)^{3m}$, hence PT trace error $C(L+1)^{2m}/\sqrt N$. Balancing (\ref{eq:bias}) gives upper $C N^{-(s-d)/(2(s-d+4m))}$, and again the critical logarithmic rate is matched by $L=N^c$, $c<1/(4m)$. This uses ideal parity detection and unrestricted action magnitudes.
+
+\paragraph{Finite-outcome single-copy lower.}
+For any single-copy local product measurement across $A|B$ with at most $K_0$ joint outcomes, arbitrary controls and across-copy adaptation, use the coherent shell versus its incoherent mixture. For product effect $F_A\otimes F_B$,
+$|\langle0,0|F_A\otimes F_B|\Phi_L\rangle|\leq\sqrt{q_0/D}$ by Cauchy--Schwarz over the matching labels and $F_X^2\leq F_X$. Each contribution to chi-square is at most $4t^2/D$ by $q\geq(1-t^2)q_0$. Summing over outcomes and selecting $L\asymp N^{1/(s+d)}$ yields $\Omega(N^{-(s-d)/(2(s+d))})$. The statement is only for fixed finite joint outcome count and product effects, not PNR or continuous outcomes. The stronger external collective lower also applies.
+
+\section*{Verification and scope}
+
+Finite algebraic components are checked in Lean with source, pinned toolchain and replay records in the supplement. These include the dyadic scalar row sums and exponent balance, the finite Schur bound, the central-binomial amplitude inequalities, actual univariate Lagrange denominator and coefficient bounds, evaluation and perturbation of the actual interpolant, exact finite tensor-product interpolation and its coefficient-norm perturbation bound, the exact attenuation binomial coefficient identities, and the two kernel differential identities on the corresponding finite multivariate exponential-polynomial truncations. Nine modules were replayed from source, with 33 principal declarations printing axiom inventories. The finite principal declarations print only standard axioms (propositional extensionality, classical choice and quotient soundness). These checks do not constitute an end-to-end mechanization of infinite-dimensional Schatten analysis, physical Bargmann kernels, energy-shell sample lower bounds, analytic interpolation convergence, or the joint quantum estimation algorithms. Those components are the written arguments above, and the explicitly identified finite-dimensional spectral-estimation and pattern-function theorems are external inputs. The calibrated full-PNR and both binary extensions, including the finite positive-matrix source fits and analytic PDE continuation, are written analytic arguments: the finite polynomial identities do not mechanize the actual infinite analytic PDE or detector model. No general mixed polynomial minimax equality, unknown calibration, upstream loss, or experimental computational-efficiency claim is made.
+
+\paragraph{Acknowledgements.}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This is an unrefereed preprint.
+
+\begin{thebibliography}{99}
+\bibitem{Vidal} G. Vidal and R. F. Werner, Computable measure of entanglement, \emph{Phys. Rev. A} \textbf{65}, 032314 (2002).
+\bibitem{Plenio} M. B. Plenio, Logarithmic negativity: a full entanglement monotone that is not convex, \emph{Phys. Rev. Lett.} \textbf{95}, 090503 (2005).
+\bibitem{ESP} J. Eisert, C. Simon, and M. B. Plenio, On the quantification of entanglement in infinite-dimensional quantum systems, \emph{J. Phys. A} \textbf{35}, 3911 (2002), \href{https://arxiv.org/abs/quant-ph/0112064}{quant-ph/0112064}.
+\bibitem{Adesso} G. Adesso, A. Serafini, and F. Illuminati, Extremal entanglement and mixedness in continuous variable systems, \emph{Phys. Rev. A} \textbf{70}, 022318 (2004), Section IV, \href{https://arxiv.org/abs/quant-ph/0402124}{quant-ph/0402124}.
+\bibitem{Winter} A. Winter, Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and energy constraints, \emph{Commun. Math. Phys.} \textbf{347}, 291--313 (2016).
+\bibitem{Shirokov} M. E. Shirokov, Tight continuity bounds for the quantum conditional mutual information, for the Holevo quantity and for capacities of quantum channels, \emph{J. Math. Phys.} \textbf{58}, 102202 (2017).
+\bibitem{BDJ} S. Becker, N. Datta, and M. G. Jabbour, From classical to quantum: uniform continuity bounds on entropies in infinite dimensions, \emph{IEEE Trans. Inf. Theory} \textbf{69}, 4128--4144 (2023); correction, \textbf{71}, 4033--4034 (2025); \href{https://arxiv.org/abs/2104.02019v3}{arXiv:2104.02019v3}.
+\bibitem{Mele} F. A. Mele, A. A. Mele, L. Bittel, J. Eisert, V. Giovannetti, L. Lami, L. Leone, and S. F. E. Oliviero, Learning quantum states of continuous variable systems, \emph{Nature Physics} \textbf{21}, 2002--2008 (2025), \href{https://doi.org/10.1038/s41567-025-03086-2}{doi:10.1038/s41567-025-03086-2}.
+\bibitem{STK} M. Straeter, M. Tsesmelis, and L.-C. Kwek, Detecting entanglement of non-Gaussian continuous-variable states from single-copy homodyne measurements, \href{https://arxiv.org/abs/2606.28698}{arXiv:2606.28698} (2026).
+\bibitem{Artiles} L. M. Artiles, R. D. Gill, and M. I. Gu{\c{t}}\u{a}, An invitation to quantum tomography, \emph{J. R. Stat. Soc. B} \textbf{67}, 109--134 (2005), \href{https://arxiv.org/abs/math/0405595}{math/0405595}.
+\bibitem{BW} K. Banaszek and K. W\'odkiewicz, Direct probing of quantum phase space by photon counting, \emph{Phys. Rev. Lett.} \textbf{76}, 4344 (1996).
+\bibitem{Xu} J. Xu, Measurement limits and a Segal-Bargmann framework for bosonic state tomography, \href{https://arxiv.org/abs/2612.33396v1}{arXiv:2612.33396v1} (2026).
+\bibitem{Zambra} G. Zambra and M. G. A. Paris, Reconstruction of photon-number distribution using low-performance photon counters, \emph{Phys. Rev. A} \textbf{74}, 063830 (2006).
+\bibitem{Starkov} V. N. Starkov, A. A. Semenov, and H. V. Gomonay, Numerical reconstruction of photon-number statistics from photocounting statistics: Regularization of an ill-posed problem, \emph{Phys. Rev. A} \textbf{80}, 013813 (2009).
+\bibitem{PSW} Y. Polyanskiy, A. T. Suresh, and Y. Wu, Sample complexity of population recovery, \emph{Proc. COLT}, PMLR \textbf{65}, 1589--1618 (2017).
+\bibitem{Keyl} M. Keyl and R. F. Werner, Estimating the spectrum of a density operator, \emph{Phys. Rev. A} \textbf{64}, 052311 (2001).
+\bibitem{OWSpectrum} R. O'Donnell and J. Wright, Quantum spectrum testing, STOC (2015), \href{https://arxiv.org/abs/1501.05028}{arXiv:1501.05028}.
+\bibitem{OWTom} R. O'Donnell and J. Wright, Efficient quantum tomography, STOC (2016), \href{https://arxiv.org/abs/1508.01907}{arXiv:1508.01907}.
+\bibitem{WangFid} Q. Wang, Estimating fidelity to a reference quantum state, \href{https://arxiv.org/abs/2606.26034v1}{arXiv:2606.26034v1} (2026).
+\bibitem{WangLower} Q. Wang, A unified complexity framework for quantum property testing, \href{https://arxiv.org/abs/2608.02600v4}{arXiv:2608.02600v4} (2026).
+\end{thebibliography}
+\end{document}
