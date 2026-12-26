@@ -1,5 +1,7 @@
 # Sharp moment thresholds and optical recovery of non-Gaussian logarithmic negativity
 
+**Lean supplement of 27 December 2026.** [Collective measurements of the coherent shell](formal/2026-12-27/README.md) gives the exact assumptions, conclusions and replay instructions. The manuscript and its archived proof files are unchanged.
+
 **Ali Reza Motavalli** · Independent researcher · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X)
 
 Unrefereed preprint, 25 December 2026. Revised 26 December 2026. [Read the paper (PDF)](Non-Gaussian-Negativity-Recovery.pdf) · [Reproducibility archive](Non-Gaussian-Negativity-Reproducibility.zip).
