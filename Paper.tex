@@ -597,7 +597,7 @@ For $s>d$ and $M>1$, on the class of arbitrary mixed states satisfying only $\Tr
 \begin{proof}
 Choose two logical levels $|0\rangle,|1\rangle$ in $A$ (vacuum elsewhere) and $0<t\leq1/2$ so $t^2(2^s-1)\leq M-1$. Choose $K$ disjoint pairs $|b_{j,0}\rangle,|b_{j,1}\rangle$ of orthogonal Fock states on $B$. Compare
 \[
- \rho_{\theta}=\frac1K\sum_j |\psi_j\rangle\langle\psi_j|,quad
+ \rho_{\theta}=\frac1K\sum_j |\psi_j\rangle\langle\psi_j|,\quad
  \psi_j=\sqrt{1-t^2}|0,b_{j,0}\rangle+t e^{i\theta_j}|1,b_{j,1}\rangle
 \]
 with the mixture in which each pair is dephased. All meet the one-sided cap. Orthogonality of the $B$ flag spaces survives PT, so the logarithmic negativity of the first state is $\log(1+2t\sqrt{1-t^2})$ and the dephased mixture is separable. Sample each $\theta_j$ independently and uniformly once for the unknown state, not once per copy. In the $N$-copy prior average, decompose into ordered orthogonal flag sequences. On sequences without repetitions the phase average coincides exactly with the dephased model; elsewhere trace distance is bounded by one in the half-norm convention. The averaged quantum trace distance is therefore at most $N(N-1)/(2K)$, by the repeated-flag union bound. Choose arbitrarily large $K$ for each $N$ and apply the two-prior testing lower bound.
@@ -651,7 +651,7 @@ Grouping by conjugacy class, character column orthogonality yields
   =\prod_{j=0}^{k-1}(1+j/h^2).
 \]
 The final product follows by inserting the next symbol as a new cycle or in an existing cyclic location. For $k\leq r/4$ both chi-square divergences are at most $e^{1/32}-1<1/16$, so $\TV(p_r,p_{2r})\leq1/4$. If $Np/r\leq1/100$, the binomial count exceeds $r/4$ with probability at most $1/25$. Hence the full prior-averaged quantum trace distance is less than $1/2$. Their target gap is
-$2\log[(\sqrt{1-p}+\sqrt{2rp})/(\sqrt{1-p}+\sqrt{rp})]\asymp\sqrt{pr}$. Taking $L\asymp N^{1/(s+d)}$ yields the stated self-contained rank-pair lower. For finite-dimensional rank testing see \cite{OWSpectrum}. Our applications retain the coherent vacuum-shell portion under the phase average.
+$2\log[(\sqrt{1-p}+\sqrt{2rp})/(\sqrt{1-p}+\sqrt{rp})]\asymp\sqrt{pr}$. Taking $L\asymp N^{1/(s+d)}$ yields the stated self-contained rank-pair lower. For the finite-dimensional comparison of flat spectra of ranks $r$ and $2r$, see \href{https://arxiv.org/pdf/quant-ph/0609110\#page=4}{Childs, Harrow and Wocjan, Theorem~3}, and \cite[Theorems~1.9 and~1.11, \S6]{OWSpectrum} for the rank-testing context. Our applications retain the coherent vacuum-shell portion under the phase average.
 
 \section{Additional collective mixed-state bounds}\label{app:mixed}
 
