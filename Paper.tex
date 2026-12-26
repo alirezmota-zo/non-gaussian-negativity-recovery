@@ -28,8 +28,8 @@ pdftitle={Sharp moment thresholds and optical recovery of non-Gaussian logarithm
 \newcommand{\vac}{\mathrm{vac}}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \title{Sharp moment thresholds and optical recovery\\of non-Gaussian logarithmic negativity}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{}
+\author{Ali Reza Motavalli\\[2pt]\small Independent researcher\\[6pt]\small\itshape For Zohre}
+\date{Revised 26 December 2026}
 \begin{document}
 \maketitle
 \vspace{-4mm}
@@ -160,7 +160,7 @@ where $0<c\leq1/4$ and $c^2(1+4d)^s\leq M-1$. Both the vacuum and $\psi_L$ satis
 \[
  \EN(\psi_L)=2\log(\sqrt{1-t^2}+t\sqrt D)\asymp L^{-(s-d)/2}\quad(s>d).
 \]
-Taking $L$ of order $\delta^{-2/s}$ establishes the matching modulus. Even on $N$ copies, vacuum versus $\psi_L$ has measured total variation at most $\sqrt{1-(1-t^2)^N}\leq\sqrt N,t$. Choosing $L\asymp N^{1/s}$ with a sufficiently large constant gives the elementary collective lower $N^{-(s-d)/(2s)}$. The stronger spectral lower in Section~\ref{sec:collective} shows why this two-point implication is not generally the statistical optimum.
+Taking $L$ of order $\delta^{-2/s}$ establishes the matching modulus. Even on $N$ copies, vacuum versus $\psi_L$ has measured total variation at most $\sqrt{1-(1-t^2)^N}\leq\sqrt N\,t$. Choosing $L\asymp N^{1/s}$ with a sufficiently large constant gives the elementary collective lower $N^{-(s-d)/(2s)}$. The stronger spectral lower in Section~\ref{sec:collective} shows why this two-point implication is not generally the statistical optimum.
 
 The dependence on $M$ in the PT norm bound is also sharp for $M\geq2$ and sufficiently small $\delta$, with constants depending only on $s,d$. Indeed, with the same matched shell, let $\rho=(1-q)|0,0\rangle\langle0,0|+q|\Phi_L\rangle\langle\Phi_L|$ and $\sigma=(1-q)|0,0\rangle\langle0,0|+(q/D)\sum_{j\in\mathrm{shell}}|j,j\rangle\langle j,j|$. Both satisfy the moment cap for $q(1+4dL)^s\leq M-1$. Their trace-norm difference is $2q(1-1/D)$ and PT trace-norm difference is exactly $q(D-1)$ (the off-diagonal shell terms form disjoint $2\times2$ swaps, each of modulus $q/D$). Taking $L$ a fixed sufficiently small multiple of $((M-1)/q)^{1/s}$, rounded down, gives $D=L^d\geq2$ for small $q$. The PT norm gap has order $(M-1)^{d/s}q^{1-d/s}$. The EN gap is $\log(1+q(D-1))$, of the same order in the small-gap regime; uniform $M$-power growth is asserted for the PT norm, not for an arbitrarily large logarithmic gap.
 
@@ -372,7 +372,7 @@ Both protocols consist of a Cartesian grid of known complex probe parameters, eq
 After each controlled local unitary, let an ideal count $n_j$ be converted to $Y_j\sim\operatorname{Bin}(n_j,\eta_j)+\operatorname{Pois}(\lambda_j)$, with fixed known $0<\eta_j\leq1$, $0\leq\lambda_j<\infty$, all noises independent conditional on the ideal counts. With full observed PNR the minimax orders in Theorem~\ref{thm:rates} are unchanged. The upper uses the same nonadaptive optical settings; the lower allows across-copy adaptation. This is a post-control detector model, not source attenuation before the controls. Sections~\ref{sec:binary-calibrated}--\ref{sec:binary-squeeze} prove the corresponding calibrated on/off upper bounds.
 \end{theorem}
 
-Inverse Bernoulli reconstruction of photon statistics and compensation for dark counts are established problems \cite{Zambra,Starkov}. We need only a uniformly accurate estimate of the ideal joint-vacuum probability at each control setting, without recovering the full count distribution accurately. A useful analytic comparison is population recovery \cite{PSW}, although its erasure experiment supplies different data. The following proof uses the actual noisy counts.
+For inverse Bernoulli reconstruction of photon statistics and compensation for dark counts see \cite{Zambra,Starkov}. We need only a uniformly accurate estimate of the ideal joint-vacuum probability at each control setting, without recovering the full count distribution accurately. A useful analytic comparison is population recovery \cite{PSW}, although its erasure experiment supplies different data. The following proof uses the actual noisy counts.
 
 \begin{proof}
 Further thin the observed counts at each site by independent retention probability $\eta/\eta_j$, where $\eta=\min_j\eta_j$, and add the retained counts to give $K$. Binomial composition and Poisson thinning give $K\mid n\sim\operatorname{Bin}(n,\eta)+\operatorname{Pois}(\Lambda)$, where $n=\sum_jn_j$ and $\Lambda=\sum_j(\eta/\eta_j)\lambda_j$. For each fixed setting let $f(z)=\sum_n p_nz^n$ be the ideal total-count generating function and $q$ the observed law. Their generating functions obey
@@ -651,7 +651,7 @@ Grouping by conjugacy class, character column orthogonality yields
   =\prod_{j=0}^{k-1}(1+j/h^2).
 \]
 The final product follows by inserting the next symbol as a new cycle or in an existing cyclic location. For $k\leq r/4$ both chi-square divergences are at most $e^{1/32}-1<1/16$, so $\TV(p_r,p_{2r})\leq1/4$. If $Np/r\leq1/100$, the binomial count exceeds $r/4$ with probability at most $1/25$. Hence the full prior-averaged quantum trace distance is less than $1/2$. Their target gap is
-$2\log[(\sqrt{1-p}+\sqrt{2rp})/(\sqrt{1-p}+\sqrt{rp})]\asymp\sqrt{pr}$. Taking $L\asymp N^{1/(s+d)}$ yields the stated self-contained rank-pair lower. The finite-dimensional rank-testing mechanism has established precursors \cite{OWSpectrum}; the present uses retain the coherent vacuum-shell portion under the phase average.
+$2\log[(\sqrt{1-p}+\sqrt{2rp})/(\sqrt{1-p}+\sqrt{rp})]\asymp\sqrt{pr}$. Taking $L\asymp N^{1/(s+d)}$ yields the stated self-contained rank-pair lower. For finite-dimensional rank testing see \cite{OWSpectrum}. Our applications retain the coherent vacuum-shell portion under the phase average.
 
 \section{Additional collective mixed-state bounds}\label{app:mixed}
 
@@ -712,7 +712,9 @@ $|\langle0,0|F_A\otimes F_B|\Phi_L\rangle|\leq\sqrt{q_0/D}$ by Cauchy--Schwarz o
 Finite algebraic components are checked in Lean with source, pinned toolchain and replay records in the supplement. These include the dyadic scalar row sums and exponent balance, the finite Schur bound, the central-binomial amplitude inequalities, actual univariate Lagrange denominator and coefficient bounds, evaluation and perturbation of the actual interpolant, exact finite tensor-product interpolation and its coefficient-norm perturbation bound, the exact attenuation binomial coefficient identities, and the two kernel differential identities on the corresponding finite multivariate exponential-polynomial truncations. Nine modules were replayed from source, with 33 principal declarations printing axiom inventories. The finite principal declarations print only standard axioms (propositional extensionality, classical choice and quotient soundness). These checks do not constitute an end-to-end mechanization of infinite-dimensional Schatten analysis, physical Bargmann kernels, energy-shell sample lower bounds, analytic interpolation convergence, or the joint quantum estimation algorithms. Those components are the written arguments above, and the explicitly identified finite-dimensional spectral-estimation and pattern-function theorems are external inputs. The calibrated full-PNR and both binary extensions, including the finite positive-matrix source fits and analytic PDE continuation, are written analytic arguments: the finite polynomial identities do not mechanize the actual infinite analytic PDE or detector model. No general mixed polynomial minimax equality, unknown calibration, upstream loss, or experimental computational-efficiency claim is made.
 
 \paragraph{Acknowledgements.}
-The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This is an unrefereed preprint.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. In the original study, Google Gemini assisted with mathematical critique and refinement. This is an unrefereed preprint. OpenAI Codex assisted with this editorial revision.
 
 \begin{thebibliography}{99}
 \bibitem{Vidal} G. Vidal and R. F. Werner, Computable measure of entanglement, \emph{Phys. Rev. A} \textbf{65}, 032314 (2002).
@@ -734,6 +736,6 @@ The author contributed to problem selection, critical interrogation of intermedi
 \bibitem{OWSpectrum} R. O'Donnell and J. Wright, Quantum spectrum testing, STOC (2015), \href{https://arxiv.org/abs/1501.05028}{arXiv:1501.05028}.
 \bibitem{OWTom} R. O'Donnell and J. Wright, Efficient quantum tomography, STOC (2016), \href{https://arxiv.org/abs/1508.01907}{arXiv:1508.01907}.
 \bibitem{WangFid} Q. Wang, Estimating fidelity to a reference quantum state, \href{https://arxiv.org/abs/2606.26034v1}{arXiv:2606.26034v1} (2026).
-\bibitem{WangLower} Q. Wang, A unified complexity framework for quantum property testing, \href{https://arxiv.org/abs/2608.02600v4}{arXiv:2608.02600v4} (2026).
+\bibitem{WangLower} Q. Wang, A unified complexity framework for quantum property testing, \href{https://arxiv.org/abs/2608.02600v4}{arXiv:2608.02600v4} (v4, 29 October 2026).
 \end{thebibliography}
 \end{document}

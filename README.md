@@ -2,7 +2,7 @@
 
 **Ali Reza Motavalli** · Independent researcher · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X)
 
-Unrefereed preprint, 25 December 2026. [Read the paper (PDF)](Non-Gaussian-Negativity-Recovery.pdf) · [Reproducibility archive](Non-Gaussian-Negativity-Reproducibility.zip).
+Unrefereed preprint, 25 December 2026. Revised 26 December 2026. [Read the paper (PDF)](Non-Gaussian-Negativity-Recovery.pdf) · [Reproducibility archive](Non-Gaussian-Negativity-Reproducibility.zip).
 
 For arbitrary bipartite bosonic states, finite mean photon occupation does not by itself ensure finite or uniformly estimable logarithmic negativity. The paper establishes sharp energy-moment thresholds and sharp minimax estimation rates for bounded local optical measurements, without assuming that the unknown state is Gaussian.
 
@@ -23,8 +23,16 @@ Nine selected finite Lean modules passed strict elaboration and native kernel re
 
 ## Author contribution and AI assistance
 
-The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. AI-assisted critique is not conventional journal peer review. This is an unrefereed preprint.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. In the original study, Google Gemini assisted with mathematical critique and refinement. AI-assisted critique is not conventional journal peer review. This is an unrefereed preprint.
 
 ## Citation and license
 
 See [CITATION.cff](CITATION.cff). Original scholarly text and accompanying original proof sources are offered under [CC BY 4.0](LICENSE); external dependencies retain their own licenses.
+
+## Revision of 26 December 2026
+
+The coherent-shell proof now prints the upper bound on measured total variation as √N times t. The bibliography pins [Wang, version 4 of 29 October 2026](https://arxiv.org/pdf/2608.02600v4), for Theorems 5.14 and 5.18. The pure collective bounds still differ by logarithmic factors. The general mixed-state upper bound is outside that theorem.
+
+The theorem statements and Lean sources are unchanged. The accompanying receipts document the original checks. The editorial revision was prepared with OpenAI Codex.
