@@ -38,3 +38,7 @@ See [CITATION.cff](CITATION.cff). Original scholarly text and accompanying origi
 The coherent-shell proof now prints the upper bound on measured total variation as √N times t. The bibliography pins [Wang, version 4 of 29 October 2026](https://arxiv.org/pdf/2608.02600v4), for Theorems 5.14 and 5.18. The pure collective bounds still differ by logarithmic factors. The general mixed-state upper bound is outside that theorem.
 
 The theorem statements and Lean sources are unchanged. The accompanying receipts document the original checks. The editorial revision was prepared with OpenAI Codex.
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
